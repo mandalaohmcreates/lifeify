@@ -1,4 +1,4 @@
-﻿/**
+/**
  * services/fitness/providers/exercisedb/ExerciseDBValidator.ts
  * Validates raw records received from ExerciseDB API or GitHub database.
  */
@@ -24,6 +24,8 @@ export interface RawExerciseDBRecord {
   relatedExerciseIds?: string[];
   [key: string]: any;
 }
+
+export type RawExerciseDBItem = RawExerciseDBRecord;
 
 export class ExerciseDBValidator {
   public static validate(raw: any): { valid: boolean; errors: string[] } {

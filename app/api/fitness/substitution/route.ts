@@ -1,4 +1,4 @@
-﻿import { NextRequest, NextResponse } from "next/server";
+import { NextRequest, NextResponse } from "next/server";
 import { ExerciseService } from "@/services/fitness/ExerciseService";
 
 export async function POST(req: NextRequest) {
@@ -8,8 +8,8 @@ export async function POST(req: NextRequest) {
     const alternatives = await ExerciseService.getExerciseAlternatives(currentExerciseId || "barbell-bench");
 
     const selected = alternatives.find((ex) =>
-      userEquipment ? ex.equipment.some((eq) => userEquipment.includes(eq)) : true
-    ) || alternatives[0];
+      userEquipment ? ex.exercise.equipment.some((eq: string) => userEquipment.includes(eq)) : true
+    )?.exercise || alternatives[0]?.exercise;
 
     return NextResponse.json({
       success: true,

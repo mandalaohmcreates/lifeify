@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import React, { useState, useRef } from "react";
 import { Play, Pause, RotateCcw, Volume2, VolumeX, Maximize, AlertTriangle, Loader2 } from "lucide-react";
@@ -101,7 +101,7 @@ export function ExercisePlayer({
             id: exercise.id,
             name: exercise.canonicalName,
             category: exercise.bodyParts[0] || "Chest",
-            movementPattern: exercise.familyId,
+            movementPattern: exercise.movementPattern || exercise.exerciseFamily || exercise.familyId || "HORIZONTAL_PUSH",
             equipment: exercise.equipment,
             primaryMuscles: exercise.primaryMuscles,
             secondaryMuscles: exercise.secondaryMuscles,

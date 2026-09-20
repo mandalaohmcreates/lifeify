@@ -1,31 +1,38 @@
-﻿/**
+/**
  * services/fitness/types.ts
- * Canonical Lifeify Exercise Data Models & Standardized Taxonomies
+ * Canonical Lifeify Multi-Source Exercise Data Models & Standardized Taxonomies
  */
 
-export type LicenseStatus = "VERIFIED_COMMERCIAL" | "AGPL_STREAMING" | "OPEN_DATA" | "PENDING_REVIEW";
+export type LicenseStatus = "VERIFIED" | "REVIEW_REQUIRED" | "RESTRICTED" | "UNKNOWN";
 
-export type ExerciseMediaType = "IMAGE" | "GIF" | "VIDEO" | "GLB" | "GLTF" | "FBX";
+export type ExerciseProviderSource = "EXERCISE_DB" | "FREE_EXERCISE_DB" | "LIFEIFY" | "ADMIN";
+
+export type ExerciseMediaType = "IMAGE" | "GIF" | "VIDEO" | "MP4" | "GLB" | "GLTF" | "FBX" | "LOTTIE";
 
 export interface ExerciseMedia {
   id: string;
   exerciseId: string;
-  source: string;
+  provider: ExerciseProviderSource;
   type: ExerciseMediaType;
   url: string;
   thumbnailUrl?: string;
   licenseStatus: LicenseStatus;
-  isPrimary: boolean;
+  attributionRequired: boolean;
+  attributionText?: string;
+  isPrimary?: boolean;
+  isActive: boolean;
   createdAt?: string;
 }
 
 export type ExerciseRelationshipType =
-  | "RELATED"
-  | "SIMILAR"
-  | "VARIATION"
-  | "ALTERNATIVE"
-  | "PROGRESSION"
-  | "REGRESSION";
+  | "VARIATION_OF"
+  | "ALTERNATIVE_TO"
+  | "PROGRESSION_OF"
+  | "REGRESSION_OF"
+  | "SIMILAR_TO"
+  | "EQUIPMENT_ALTERNATIVE"
+  | "HOME_ALTERNATIVE"
+  | "GYM_ALTERNATIVE";
 
 export interface ExerciseRelationship {
   relatedExerciseId: string;
@@ -37,95 +44,148 @@ export interface ExerciseRelationship {
 export type ExerciseFamilyId =
   | "CHEST_HORIZONTAL_PRESS"
   | "CHEST_INCLINE_PRESS"
+  | "CHEST_DECLINE_PRESS"
   | "CHEST_FLY"
+  | "VERTICAL_PUSH"
   | "VERTICAL_PULL"
   | "HORIZONTAL_PULL"
   | "KNEE_DOMINANT"
   | "HIP_HINGE"
-  | "QUAD_ISOLATION"
-  | "HAMSTRING_ISOLATION"
-  | "BICEP_CURL"
-  | "TRICEP_EXTENSION"
+  | "SQUAT"
+  | "LUNGE"
+  | "BICEPS_CURL"
+  | "TRICEPS_EXTENSION"
   | "SHOULDER_PRESS"
   | "LATERAL_RAISE"
+  | "REAR_DELT"
+  | "CALF_RAISE"
   | "CORE_FLEXION"
   | "CORE_ANTI_EXTENSION"
-  | "CORE_ROTATION";
+  | "CORE_ROTATION"
+  | "CORE_ANTI_ROTATION";
+
+export type MovementPatternId =
+  | "HORIZONTAL_PUSH"
+  | "HORIZONTAL_PULL"
+  | "VERTICAL_PUSH"
+  | "VERTICAL_PULL"
+  | "SQUAT"
+  | "HINGE"
+  | "LUNGE"
+  | "CARRY"
+  | "ROTATION"
+  | "ANTI_ROTATION"
+  | "FLEXION"
+  | "EXTENSION"
+  | "ABDUCTION"
+  | "ADDUCTION";
 
 export type NormalizedMuscleId =
-  | "pectoralis_major"
-  | "pectoralis_minor"
-  | "latissimus_dorsi"
-  | "trapezius"
-  | "rhomboids"
-  | "erector_spinae"
-  | "anterior_deltoid"
-  | "lateral_deltoid"
-  | "posterior_deltoid"
-  | "biceps"
-  | "brachialis"
-  | "triceps"
-  | "forearms"
-  | "rectus_abdominis"
-  | "obliques"
-  | "transverse_abdominis"
-  | "quadriceps"
-  | "hamstrings"
-  | "glutes"
-  | "adductors"
-  | "abductors"
-  | "calves"
-  | "neck_muscles";
+  | "PECTORALIS_MAJOR"
+  | "PECTORALIS_MINOR"
+  | "LATISSIMUS_DORSI"
+  | "TRAPEZIUS"
+  | "RHOMBOIDS"
+  | "ERECTOR_SPINAE"
+  | "ANTERIOR_DELTOID"
+  | "LATERAL_DELTOID"
+  | "POSTERIOR_DELTOID"
+  | "BICEPS"
+  | "BRACHIALIS"
+  | "TRICEPS"
+  | "FOREARMS"
+  | "RECTUS_ABDOMINIS"
+  | "OBLIQUES"
+  | "TRANSVERSE_ABDOMINIS"
+  | "QUADRICEPS"
+  | "HAMSTRINGS"
+  | "GLUTES"
+  | "ADDUCTORS"
+  | "ABDUCTORS"
+  | "CALVES"
+  | "NECK_MUSCLES";
 
 export type NormalizedEquipmentId =
-  | "bodyweight"
-  | "barbell"
-  | "dumbbell"
-  | "kettlebell"
-  | "cable"
-  | "machine"
-  | "smith_machine"
-  | "resistance_band"
-  | "bench"
-  | "pull_up_bar"
-  | "dip_station"
-  | "medicine_ball"
-  | "stability_ball"
-  | "none";
+  | "BODYWEIGHT"
+  | "DUMBBELL"
+  | "BARBELL"
+  | "CABLE"
+  | "MACHINE"
+  | "SMITH_MACHINE"
+  | "KETTLEBELL"
+  | "RESISTANCE_BAND"
+  | "BENCH"
+  | "PULL_UP_BAR"
+  | "EZ_BAR"
+  | "MEDICINE_BALL"
+  | "TRX"
+  | "OTHER";
+
+export interface ExerciseSourceRecord {
+  id: string;
+  exerciseId: string;
+  provider: ExerciseProviderSource;
+  providerName: string;
+  externalId: string;
+  originalName: string;
+  sourceUrl: string;
+  rawMetadata: Record<string, any>;
+  licenseStatus: LicenseStatus;
+  createdAt: string;
+}
 
 export interface LifeifyExercise {
-  id: string; // e.g. "life_ex_001" or canonical slug
-  externalId: string; // e.g. "exr_41n2hZZdH9uyYFGZ"
-  source: string; // e.g. "exercisedb", "kinetic", "vital"
+  id: string; // Canonical slug e.g. "barbell-bench-press"
+  externalId: string; // Primary external ID
+  source: ExerciseProviderSource; // Primary provider e.g. "EXERCISE_DB", "FREE_EXERCISE_DB"
+  sourceName: string; // e.g. "ExerciseDB", "Free Exercise DB"
+  sourceUrl: string;
   canonicalName: string;
+  displayName: string;
   slug: string;
-  exerciseType: string; // "Strength", "Stretching", "Plyometrics", etc.
+  exerciseFamily: ExerciseFamilyId;
+  familyId?: ExerciseFamilyId;
+  movementPattern: MovementPatternId;
+  exerciseType: string;
   bodyParts: string[];
   primaryMuscles: NormalizedMuscleId[];
   secondaryMuscles: NormalizedMuscleId[];
   equipment: NormalizedEquipmentId[];
   difficulty: "Beginner" | "Intermediate" | "Advanced";
-  familyId: ExerciseFamilyId;
   instructions: string[];
   tips: string[];
+  goals: string[];
+  mechanics?: "COMPOUND" | "ISOLATION";
+  forceType?: "PUSH" | "PULL" | "STATIC";
+  unilateral?: boolean;
+  compound?: boolean;
   variations: string[];
   relatedExercises: ExerciseRelationship[];
   media: ExerciseMedia[];
-  sourceMetadata: Record<string, any>;
+  sources: ExerciseSourceRecord[];
+  attribution: {
+    provider: string;
+    externalId: string;
+    license: LicenseStatus;
+    text: string;
+  };
   licenseStatus: LicenseStatus;
-  isManualOverride?: boolean;
+  sourceMetadata: Record<string, any>;
   createdAt: string;
   updatedAt: string;
 }
 
 export interface ExerciseSearchQuery {
   q?: string;
+  provider?: ExerciseProviderSource | "ALL";
   muscle?: NormalizedMuscleId | string;
+  secondaryMuscle?: NormalizedMuscleId | string;
   equipment?: NormalizedEquipmentId | string;
   bodyPart?: string;
   exerciseType?: string;
   difficulty?: string;
   familyId?: ExerciseFamilyId;
+  movementPattern?: MovementPatternId;
   limit?: number;
   offset?: number;
 }

@@ -1,10 +1,12 @@
 ﻿import { NextRequest, NextResponse } from "next/server";
 import { ExerciseService } from "@/services/fitness/ExerciseService";
+import { ExerciseProviderSource } from "@/services/fitness/types";
 
 export async function GET(req: NextRequest) {
   try {
     const { searchParams } = new URL(req.url);
     const q = searchParams.get("q") || undefined;
+    const provider = (searchParams.get("provider") as ExerciseProviderSource) || undefined;
     const muscle = searchParams.get("muscle") || undefined;
     const equipment = searchParams.get("equipment") || undefined;
     const bodyPart = searchParams.get("bodyPart") || undefined;
@@ -13,6 +15,7 @@ export async function GET(req: NextRequest) {
 
     const exercises = await ExerciseService.searchExercises({
       q,
+      provider,
       muscle,
       equipment,
       bodyPart,

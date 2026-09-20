@@ -4,11 +4,11 @@
  * Master Exercise Service for Lifeify Platform
  * ─────────────────────────────────────────────
  * Architecture:
- *   Lifeify Frontend → Lifeify API → ExerciseService → ExerciseDBAdapter → ExerciseDB
+ *   Lifeify Frontend → Lifeify API → ExerciseService → Adapters (ExerciseDB + FreeExerciseDB)
  *
  * Exposes canonical LifeifyExercise records, decouples external API formats,
  * provides candidate alternative selection for the adaptive engine, and handles
- * soft fallbacks & caching.
+ * multi-source attribution, provider filtering & caching.
  */
 
 import {
@@ -17,20 +17,22 @@ import {
   NormalizedMuscleId,
   NormalizedEquipmentId,
   ExerciseFamilyId,
-  ExerciseRelationship,
+  ExerciseProviderSource,
 } from "./types";
 import { ExerciseDBAdapter } from "./providers/exercisedb/ExerciseDBAdapter";
+import { FreeExerciseDBClient } from "./providers/free-exercise-db/FreeExerciseDBClient";
 import { CanonicalStore } from "@/lib/fitness/canonical-store";
 import { MUSCLE_TAXONOMY, EQUIPMENT_TAXONOMY } from "@/lib/fitness/taxonomy";
 import { EXERCISE_FAMILIES } from "@/lib/fitness/exercise-graph";
+import { ExerciseRankingEngine, RankedSubstitution } from "./recommendation/ExerciseRankingEngine";
 
 export class ExerciseServiceEngine {
-  private adapter: ExerciseDBAdapter;
+  private exDbAdapter: ExerciseDBAdapter;
   private responseCache: Map<string, { data: any; expiresAt: number }> = new Map();
-  private cacheTtlMs: number = 300_000; // 5 min default TTL
+  private cacheTtlMs: number = 300_000;
 
-  constructor(adapter?: ExerciseDBAdapter) {
-    this.adapter = adapter || new ExerciseDBAdapter();
+  constructor(exDbAdapter?: ExerciseDBAdapter) {
+    this.exDbAdapter = exDbAdapter || new ExerciseDBAdapter();
   }
 
   private getCached<T>(key: string): T | null {
@@ -53,29 +55,74 @@ export class ExerciseServiceEngine {
     const cached = this.getCached<LifeifyExercise[]>(cacheKey);
     if (cached) return cached;
 
-    try {
-      const adapterResults = await this.adapter.searchExercises(query);
-      if (adapterResults && adapterResults.length > 0) {
-        this.setCache(cacheKey, adapterResults);
-        return adapterResults;
+    const allSources: LifeifyExercise[] = [];
+
+    // Source 1: Free Exercise DB
+    if (!query.provider || query.provider === "ALL" || query.provider === "FREE_EXERCISE_DB") {
+      try {
+        const fedbList = await FreeExerciseDBClient.fetchAllExercises();
+        allSources.push(...fedbList);
+      } catch (err: any) {
+        console.warn(`[ExerciseService] FreeExerciseDB fetch failed: ${err.message}`);
       }
-    } catch (err: any) {
-      console.warn(`[ExerciseService] Adapter search failed, using canonical fallback: ${err.message}`);
     }
 
-    // Canonical Datastore Fallback
-    const canonicalList = CanonicalStore.search({
-      q: query.q,
-      bodyPart: query.bodyPart,
-      muscleGroup: query.muscle,
-      equipment: query.equipment,
-      difficulty: query.difficulty,
-      limit: query.limit,
-    });
+    // Source 2: ExerciseDB
+    if (!query.provider || query.provider === "ALL" || query.provider === "EXERCISE_DB") {
+      try {
+        const exdbList = await this.exDbAdapter.searchExercises(query);
+        allSources.push(...exdbList);
+      } catch (err: any) {
+        console.warn(`[ExerciseService] ExerciseDB fetch failed: ${err.message}`);
+      }
+    }
 
-    const mapped = canonicalList.map((c) => this.canonicalRecordToLifeifyExercise(c));
-    this.setCache(cacheKey, mapped);
-    return mapped;
+    // Source 3: Canonical Datastore Fallback
+    if (allSources.length === 0 || query.provider === "LIFEIFY") {
+      const canonicalList = CanonicalStore.search({
+        q: query.q,
+        bodyPart: query.bodyPart,
+        muscleGroup: query.muscle,
+        equipment: query.equipment,
+        difficulty: query.difficulty,
+        limit: query.limit,
+      });
+      allSources.push(...canonicalList.map((c) => this.canonicalRecordToLifeifyExercise(c)));
+    }
+
+    // Filter results
+    let filtered = allSources;
+
+    if (query.provider && query.provider !== "ALL") {
+      filtered = filtered.filter((ex) => ex.source === query.provider);
+    }
+    if (query.q && query.q.trim().length > 0) {
+      const q = query.q.toLowerCase().trim();
+      filtered = filtered.filter(
+        (ex) =>
+          ex.canonicalName.toLowerCase().includes(q) ||
+          ex.displayName.toLowerCase().includes(q) ||
+          ex.primaryMuscles.some((m) => m.toLowerCase().includes(q))
+      );
+    }
+    if (query.muscle) {
+      const m = query.muscle.toLowerCase();
+      filtered = filtered.filter((ex) => ex.primaryMuscles.some((pm) => pm.toLowerCase().includes(m)));
+    }
+    if (query.equipment) {
+      const eq = query.equipment.toLowerCase();
+      filtered = filtered.filter((ex) => ex.equipment.some((peq) => peq.toLowerCase().includes(eq)));
+    }
+    if (query.difficulty) {
+      filtered = filtered.filter((ex) => ex.difficulty.toLowerCase() === query.difficulty!.toLowerCase());
+    }
+
+    const limit = query.limit || 50;
+    const offset = query.offset || 0;
+    const finalResult = filtered.slice(offset, offset + limit);
+
+    this.setCache(cacheKey, finalResult);
+    return finalResult;
   }
 
   // ── 2. Get Exercise by ID ──
@@ -84,14 +131,11 @@ export class ExerciseServiceEngine {
     const cached = this.getCached<LifeifyExercise>(cacheKey);
     if (cached) return cached;
 
-    try {
-      const ex = await this.adapter.getExerciseById(id);
-      if (ex) {
-        this.setCache(cacheKey, ex);
-        return ex;
-      }
-    } catch (err: any) {
-      console.warn(`[ExerciseService] Adapter getExercise failed for ${id}: ${err.message}`);
+    const all = await this.searchExercises({ limit: 500 });
+    const found = all.find((ex) => ex.id === id || ex.slug === id || ex.externalId === id);
+    if (found) {
+      this.setCache(cacheKey, found);
+      return found;
     }
 
     // Fallback to canonical store
@@ -105,46 +149,25 @@ export class ExerciseServiceEngine {
     return null;
   }
 
-  // ── 3. Get Exercise Alternatives (for Adaptive Engine) ──
-  public async getExerciseAlternatives(id: string): Promise<LifeifyExercise[]> {
+  // ── 3. Get Ranked Exercise Alternatives (Deterministic Engine) ──
+  public async getExerciseAlternatives(id: string): Promise<RankedSubstitution[]> {
     const current = await this.getExercise(id);
     if (!current) return [];
-
-    const familyExercises = await this.searchExercises({ familyId: current.familyId, limit: 10 });
-    return familyExercises.filter((ex) => ex.id !== current.id);
+    const catalog = await this.searchExercises({ limit: 100 });
+    return ExerciseRankingEngine.rankAlternatives(current, catalog);
   }
 
-  // ── 4. Get Exercises by Muscle ──
-  public async getExercisesByMuscle(muscle: NormalizedMuscleId | string): Promise<LifeifyExercise[]> {
-    return this.searchExercises({ muscle });
-  }
-
-  // ── 5. Get Exercises by Equipment ──
-  public async getExercisesByEquipment(equipment: NormalizedEquipmentId | string): Promise<LifeifyExercise[]> {
-    return this.searchExercises({ equipment });
-  }
-
-  // ── 6. Get Exercises by Body Part ──
-  public async getExercisesByBodyPart(bodyPart: string): Promise<LifeifyExercise[]> {
-    return this.searchExercises({ bodyPart });
-  }
-
-  // ── 7. Get Exercises by Difficulty ──
-  public async getExercisesByDifficulty(difficulty: string): Promise<LifeifyExercise[]> {
-    return this.searchExercises({ difficulty });
-  }
-
-  // ── 8. Retrieve Muscle Information Taxonomy ──
+  // ── 4. Retrieve Muscle Taxonomy ──
   public getMuscleTaxonomy() {
     return MUSCLE_TAXONOMY;
   }
 
-  // ── 9. Retrieve Equipment Information Taxonomy ──
+  // ── 5. Retrieve Equipment Taxonomy ──
   public getEquipmentTaxonomy() {
     return EQUIPMENT_TAXONOMY;
   }
 
-  // ── 10. Retrieve Exercise Family System ──
+  // ── 6. Retrieve Exercise Family System ──
   public getExerciseFamilies() {
     return EXERCISE_FAMILIES;
   }
@@ -154,33 +177,59 @@ export class ExerciseServiceEngine {
     return {
       id: `life_${c.id}`,
       externalId: c.id,
-      source: "canonical_store",
+      source: "LIFEIFY",
+      sourceName: "Lifeify Core Graph",
+      sourceUrl: "https://lifeify.ai/fitness/canonical",
       canonicalName: c.canonicalName,
+      displayName: c.canonicalName,
       slug: c.slug,
+      exerciseFamily: "CHEST_HORIZONTAL_PRESS",
+      movementPattern: "HORIZONTAL_PUSH",
       exerciseType: c.exerciseType || "Strength",
       bodyParts: [c.bodyPart],
-      primaryMuscles: c.primaryMuscles as NormalizedMuscleId[],
-      secondaryMuscles: c.secondaryMuscles as NormalizedMuscleId[],
-      equipment: [c.equipment as NormalizedEquipmentId],
+      primaryMuscles: (c.primaryMuscles || ["PECTORALIS_MAJOR"]) as NormalizedMuscleId[],
+      secondaryMuscles: (c.secondaryMuscles || []) as NormalizedMuscleId[],
+      equipment: [(c.equipment || "BARBELL") as NormalizedEquipmentId],
       difficulty: (c.difficulty as any) || "Intermediate",
-      familyId: "CHEST_HORIZONTAL_PRESS",
-      instructions: c.instructions,
-      tips: c.coachingCues,
+      instructions: c.instructions || [],
+      tips: c.coachingCues || [],
+      goals: ["Strength", "Hypertrophy"],
       variations: [],
       relatedExercises: [],
       media: [
         {
           id: `media_${c.id}_mp4`,
           exerciseId: `life_${c.id}`,
-          source: "vital",
+          provider: "LIFEIFY",
           type: "VIDEO",
           url: c.mediaUrl,
-          licenseStatus: "VERIFIED_COMMERCIAL",
-          isPrimary: true,
+          licenseStatus: "VERIFIED",
+          attributionRequired: false,
+          isActive: true,
         },
       ],
+      sources: [
+        {
+          id: `src_canonical_${c.id}`,
+          exerciseId: `life_${c.id}`,
+          provider: "LIFEIFY",
+          providerName: "Lifeify Core Graph",
+          externalId: c.id,
+          originalName: c.canonicalName,
+          sourceUrl: "https://lifeify.ai/fitness/canonical",
+          rawMetadata: c,
+          licenseStatus: "VERIFIED",
+          createdAt: new Date().toISOString(),
+        },
+      ],
+      attribution: {
+        provider: "Lifeify",
+        externalId: c.id,
+        license: "VERIFIED",
+        text: "Lifeify Proprietary Health Graph",
+      },
+      licenseStatus: "VERIFIED",
       sourceMetadata: { sourcePriority: c.sourcePriority },
-      licenseStatus: "VERIFIED_COMMERCIAL",
       createdAt: new Date().toISOString(),
       updatedAt: new Date().toISOString(),
     };
