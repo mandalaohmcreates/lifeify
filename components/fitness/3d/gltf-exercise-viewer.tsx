@@ -4,7 +4,8 @@ import React, { useRef, useMemo, useState, useEffect, Suspense } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { OrbitControls, ContactShadows, MeshReflectorMaterial } from "@react-three/drei";
 import * as THREE from "three";
-import { resolveExerciseDbId } from "@/lib/fitness/exercise-db-mapper";
+import { resolveExerciseDbId, getExerciseDbGifUrl } from "@/lib/fitness/exercise-db-mapper";
+import { getFreeDbImageUrls } from "@/lib/fitness/free-db-mapper";
 
 export interface Exercise3DConfig {
   id: string;
@@ -456,11 +457,11 @@ export function GLTFExerciseViewer({
   const vitalUrl = resolvedMedia.vital || exercise.vitalMp4Url || `/fitness-assets/vital/free/animations/0051.mp4`;
   const workoutXUrl = resolvedMedia.workoutX || "https://api.workoutx.co/v1/stream/demo.mp4";
   
-  const freeDbUrl = resolvedMedia.freeDb || exercise.freeExerciseDbUrl
-    || `https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Barbell_Bench_Press/0.jpg`;
+  const freeDbUrls = getFreeDbImageUrls(exercise.id, exercise.name);
+  const freeDbUrl = resolvedMedia.freeDb || exercise.freeExerciseDbUrl || freeDbUrls.start;
+  const freeDbAltUrl = freeDbUrls.end;
 
-  const exerciseDbUrl = resolvedMedia.exerciseDb || exercise.exerciseDbUrl
-    || `https://raw.githubusercontent.com/exercisedb/exercisedb-api/main/gifs/${apiId}.gif`;
+  const exerciseDbUrl = resolvedMedia.exerciseDb || exercise.exerciseDbUrl || getExerciseDbGifUrl(exercise.id, exercise.name);
 
   const tabs: { id: ViewMode; label: string; activeColor: string }[] = [
     { id: "3d", label: "3D Live", activeColor: "bg-[#38bdf8] text-slate-950" },
@@ -564,7 +565,7 @@ export function GLTFExerciseViewer({
       {viewMode === "free_db" && (
         <div className="w-full h-full flex items-center justify-center bg-slate-900 p-4">
           <img
-            src={imgErrorState["free_db"] ? `https://raw.githubusercontent.com/exercisedb/exercisedb-api/main/gifs/${apiId}.gif` : freeDbUrl}
+            src={imgErrorState["free_db"] ? freeDbAltUrl : freeDbUrl}
             alt={exercise.name}
             className="max-h-full max-w-full object-contain rounded-xl border border-white/10 shadow-2xl"
             onError={() => {
@@ -581,7 +582,7 @@ export function GLTFExerciseViewer({
       {viewMode === "exercise_db" && (
         <div className="w-full h-full flex items-center justify-center bg-slate-900 p-4">
           <img
-            src={imgErrorState["exercise_db"] ? `https://raw.githubusercontent.com/exercisedb/exercisedb-api/main/gifs/0026.gif` : exerciseDbUrl}
+            src={imgErrorState["exercise_db"] ? freeDbUrl : exerciseDbUrl}
             alt={exercise.name}
             className="max-h-full max-w-full object-contain rounded-xl border border-white/10 shadow-2xl"
             onError={() => {

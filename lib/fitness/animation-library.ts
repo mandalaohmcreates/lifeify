@@ -1,6 +1,7 @@
-﻿import path from "path";
+import path from "path";
 import fs from "fs";
-import { resolveExerciseDbId, EXERCISEDB_ID_MAP } from "./exercise-db-mapper";
+import { resolveExerciseDbId, getExerciseDbGifUrl } from "./exercise-db-mapper";
+import { getFreeDbImageUrls } from "./free-db-mapper";
 
 export type AnimationSource = "vital" | "free_exercise_db" | "exercisedb" | "workoutx" | "none";
 
@@ -48,9 +49,6 @@ function vitalIndexForExercise(exerciseId: string): number {
   return 51 + (Math.abs(hash) % 50);
 }
 
-const FREE_DB_BASE = "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises";
-const EXDB_GIF_BASE = "https://raw.githubusercontent.com/exercisedb/exercisedb-api/main/gifs";
-
 const WORKOUTX_BASE = "https://api.workoutx.co/v1";
 interface WxEx { id: string; name: string; gifUrl?: string; videoUrl?: string; }
 const _wxCache = new Map<string, WxEx>();
@@ -80,11 +78,10 @@ export async function resolveAnimationMedia(
 ): Promise<AnimationMedia> {
   const idx = vitalIndexForExercise(exerciseId);
   const vitalUrl = `/fitness-assets/vital/free/animations/${String(idx).padStart(4, "0")}.mp4`;
-  const img0 = `${FREE_DB_BASE}/${exerciseId}/0.jpg`;
-  const img1 = `${FREE_DB_BASE}/${exerciseId}/1.jpg`;
   
+  const freeDbImgs = getFreeDbImageUrls(exerciseId, exerciseName);
   const apiId = resolveExerciseDbId(exerciseId, exerciseName);
-  const gifUrl = `${EXDB_GIF_BASE}/${apiId}.gif`;
+  const gifUrl = getExerciseDbGifUrl(exerciseId, exerciseName);
 
   const wx = opts.includeWorkoutX !== false ? await fetchWx(exerciseName) : null;
   const primary = wx?.videoUrl || vitalUrl;
@@ -94,7 +91,7 @@ export async function resolveAnimationMedia(
   return {
     primaryUrl: primary, primaryType, primarySource,
     vital: { mp4Url: vitalUrl, videoIndex: idx, available: true },
-    freeExerciseDb: { imageUrl0: img0, imageUrl1: img1, available: true },
+    freeExerciseDb: { imageUrl0: freeDbImgs.start, imageUrl1: freeDbImgs.end, available: true },
     exerciseDb: { gifUrl, apiExerciseId: apiId, available: true },
     workoutX: { videoUrl: wx?.videoUrl, thumbnailUrl: wx?.gifUrl, apiExerciseId: wx?.id, available: !!wx },
   };
@@ -109,10 +106,9 @@ export class AnimationLibrary {
     return `/fitness-assets/vital/free/animations/${String(index).padStart(4, "0")}.mp4`;
   }
   static exerciseDbGifUrl(id: string, name: string = ""): string {
-    const apiId = resolveExerciseDbId(id, name);
-    return `${EXDB_GIF_BASE}/${apiId}.gif`;
+    return getExerciseDbGifUrl(id, name);
   }
-  static freeDbImageUrls(id: string): { start: string; end: string } {
-    return { start: `${FREE_DB_BASE}/${id}/0.jpg`, end: `${FREE_DB_BASE}/${id}/1.jpg` };
+  static freeDbImageUrls(id: string, name: string = ""): { start: string; end: string } {
+    return getFreeDbImageUrls(id, name);
   }
 }

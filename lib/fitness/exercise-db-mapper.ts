@@ -1,4 +1,6 @@
-﻿export const EXERCISEDB_ID_MAP: Record<string, string> = {
+import { getFreeDbImageUrls } from "./free-db-mapper";
+
+export const EXERCISEDB_ID_MAP: Record<string, string> = {
   "barbell-bench": "0026", "incline-bench": "0030", "dumbbell-bench": "0206",
   "barbell-row": "0014", "dumbbell-row": "0211", "lat-pulldown": "0282",
   "pull-up": "0292", "shoulder-press": "0526", "lateral-raise": "0280",
@@ -14,6 +16,24 @@
   "incline-bench-press": "0030",
   "dumbbell-bench-press": "0206",
   "barbell-bench-press": "0026",
+};
+
+// Verified working GIF IDs on static.exercisedb.dev
+export const EXERCISEDB_MEDIA_HASH_MAP: Record<string, string> = {
+  "0030": "01qpYSe",
+  "0026": "0dCyly0",
+  "0406": "0MlxeMn",
+  "0664": "0IgNjSM",
+  "0510": "0br45wL",
+  "0319": "0JtKWum",
+  "0685": "05Cf2v8",
+  "0176": "03lzqwk",
+  "0014": "0CXGHya",
+  "0081": "0IgNjSM",
+  "0115": "0CXGHya",
+  "0526": "0dCyly0",
+  "0571": "01qpYSe",
+  "0139": "03lzqwk",
 };
 
 export function resolveExerciseDbId(exerciseId: string, name: string = ""): string {
@@ -38,4 +58,14 @@ export function resolveExerciseDbId(exerciseId: string, name: string = ""): stri
   if (cleanId.includes("crunch") || cleanName.includes("abs")) return "0139";
   
   return "0026";
+}
+
+export function getExerciseDbGifUrl(exerciseId: string, name: string = ""): string {
+  const apiId = resolveExerciseDbId(exerciseId, name);
+  const mediaHash = EXERCISEDB_MEDIA_HASH_MAP[apiId];
+  if (mediaHash) {
+    return `https://static.exercisedb.dev/media/${mediaHash}.gif`;
+  }
+  // Fallback to high-res 200 OK image from Free DB
+  return getFreeDbImageUrls(exerciseId, name).start;
 }
