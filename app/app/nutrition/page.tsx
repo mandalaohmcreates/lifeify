@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import React, { useState } from "react";
 import { FoodLoggerModal, LoggedFoodItem } from "@/components/nutrition/food-logger-modal";
@@ -11,8 +11,10 @@ import { NutritionOnboardingModal, NutritionProfileData } from "@/components/nut
 import { LifeScoreWellnessGauge } from "@/components/nutrition/lifescore-wellness-gauge";
 import { Plus, Utensils, Droplets, Flame, Sparkles, Settings, BookOpen, Activity, User, Heart } from "lucide-react";
 
+import { ShoppingListManager } from "@/components/nutrition/shopping-list";
+
 export default function MasterNutritionPage() {
-  const [activeTab, setActiveTab] = useState<"diary" | "kitchen" | "recipes" | "lifescore" | "coach">("diary");
+  const [activeTab, setActiveTab] = useState<"diary" | "kitchen" | "recipes" | "shopping" | "lifescore" | "coach">("diary");
   const [showLogger, setShowLogger] = useState(false);
   const [showOnboarding, setShowOnboarding] = useState(false);
   const [userProfile, setUserProfile] = useState<NutritionProfileData | null>(null);
@@ -78,6 +80,7 @@ export default function MasterNutritionPage() {
   const totalFatConsumed = Number(loggedItems.reduce((a, b) => a + b.fat, 0).toFixed(1));
 
   const caloriesRemaining = Math.max(0, calorieTarget - totalCaloriesConsumed);
+  const proteinRemaining = Math.max(0, Number((proteinTarget - totalProteinConsumed).toFixed(1)));
 
   const handleAddFoodArray = (newItems: LoggedFoodItem[]) => {
     setLoggedItems((prev) => [...prev, ...newItems]);
@@ -125,12 +128,13 @@ export default function MasterNutritionPage() {
         </button>
       </div>
 
-      {/* ── Navigation Tabs (Diary | Kitchen | Recipes | LifeScore | Coach AI) ── */}
+      {/* ── Navigation Tabs (Diary | Kitchen | Recipes | Shopping | LifeScore | Coach AI) ── */}
       <div className="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-none">
         {[
           { id: "diary", label: "Diary", icon: "📓" },
-          { id: "kitchen", label: "Kitchen", icon: "🍳" },
+          { id: "kitchen", label: "Kitchen AI", icon: "🍳" },
           { id: "recipes", label: "Recipes", icon: "🥗" },
+          { id: "shopping", label: "Shopping List", icon: "🛒" },
           { id: "lifescore", label: "LifeScore", icon: "⭐" },
           { id: "coach", label: "AI Coach", icon: "🤖" },
         ].map((tab) => {
@@ -245,12 +249,21 @@ export default function MasterNutritionPage() {
 
       {/* ── 2. KITCHEN TAB (Kitchen Inspiration Engine - Pantry AI Generator) ── */}
       {activeTab === "kitchen" && (
-        <KitchenRecipeGenerator onLogMeal={handleAddSingleFood} />
+        <KitchenRecipeGenerator
+          onLogMeal={handleAddSingleFood}
+          remainingCalories={caloriesRemaining}
+          remainingProtein={proteinRemaining}
+        />
       )}
 
       {/* ── 3. RECIPES TAB (Curated Recipes & YouTube Video Tutorials Hub) ── */}
       {activeTab === "recipes" && (
         <RecipeHubCatalog onLogMeal={handleAddSingleFood} />
+      )}
+
+      {/* ── 4. SHOPPING LIST TAB ── */}
+      {activeTab === "shopping" && (
+        <ShoppingListManager />
       )}
 
       {/* ── 4. LIFESCORE TAB ── */}

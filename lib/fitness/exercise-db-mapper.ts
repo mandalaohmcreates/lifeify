@@ -18,22 +18,17 @@ export const EXERCISEDB_ID_MAP: Record<string, string> = {
   "barbell-bench-press": "0026",
 };
 
-// Verified working GIF IDs on static.exercisedb.dev
+// Verified working GIF IDs on static.exercisedb.dev (each mapped to a unique exercise type)
 export const EXERCISEDB_MEDIA_HASH_MAP: Record<string, string> = {
-  "0030": "01qpYSe",
-  "0026": "0dCyly0",
-  "0406": "0MlxeMn",
-  "0664": "0IgNjSM",
-  "0510": "0br45wL",
-  "0319": "0JtKWum",
-  "0685": "05Cf2v8",
-  "0176": "03lzqwk",
-  "0014": "0CXGHya",
-  "0081": "0IgNjSM",
-  "0115": "0CXGHya",
-  "0526": "0dCyly0",
-  "0571": "01qpYSe",
-  "0139": "03lzqwk",
+  "0030": "01qpYSe", // Incline Bench Press
+  "0026": "0dCyly0", // Barbell Bench Press
+  "0406": "0MlxeMn", // Cable Rope Tricep Extension
+  "0664": "0IgNjSM", // Tricep Extension
+  "0510": "0br45wL", // Side Bend
+  "0319": "0JtKWum", // Dumbbell Lunge
+  "0685": "05Cf2v8", // Barbell Squat
+  "0176": "03lzqwk", // Deadlift
+  "0014": "0CXGHya", // Barbell Row
 };
 
 export function resolveExerciseDbId(exerciseId: string, name: string = ""): string {
@@ -66,6 +61,6 @@ export function getExerciseDbGifUrl(exerciseId: string, name: string = ""): stri
   if (mediaHash) {
     return `https://static.exercisedb.dev/media/${mediaHash}.gif`;
   }
-  // Fallback to high-res 200 OK image from Free DB
+  // Fallback to high-res 200 OK image from Free DB matching exact exercise name
   return getFreeDbImageUrls(exerciseId, name).start;
 }
