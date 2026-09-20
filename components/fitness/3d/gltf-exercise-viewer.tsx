@@ -2,8 +2,9 @@
 
 import React, { useRef, useMemo, useState, useEffect, Suspense } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
-import { OrbitControls, ContactShadows, Environment, MeshReflectorMaterial } from "@react-three/drei";
+import { OrbitControls, ContactShadows, MeshReflectorMaterial } from "@react-three/drei";
 import * as THREE from "three";
+import { resolveExerciseDbId } from "@/lib/fitness/exercise-db-mapper";
 
 export interface Exercise3DConfig {
   id: string;
@@ -186,7 +187,7 @@ function BoneRiggedMannequin({
     };
   }, [primary, secondary]);
 
-  const pattern = exercise.movementPattern.toLowerCase();
+  const pattern = (exercise.movementPattern || exercise.id || "").toLowerCase();
   const eqName = (exercise.equipment[0] || "").toLowerCase();
 
   useFrame((_, delta) => {
@@ -243,6 +244,16 @@ function BoneRiggedMannequin({
       if (rForearmRef.current) rForearmRef.current.rotation.x = -(c * 0.4 + 0.2);
       if (equipRef.current) equipRef.current.position.set(0, 0.88 + c * 0.28, 0);
 
+    } else if (pattern.includes("tricep") || pattern.includes("extension") || pattern.includes("rope")) {
+      const ext = 0.5 + c * 0.7;
+      if (lArmRef.current) lArmRef.current.rotation.x = 0.8;
+      if (rArmRef.current) rArmRef.current.rotation.x = 0.8;
+      if (lForearmRef.current) lForearmRef.current.rotation.x = -ext;
+      if (rForearmRef.current) rForearmRef.current.rotation.x = -ext;
+
+    } else if (pattern.includes("side-bend") || pattern.includes("side bend")) {
+      if (torsoRef.current) torsoRef.current.rotation.z = c * 0.35;
+
     } else if (pattern.includes("pull-up") || pattern.includes("pullup") || pattern.includes("vertical pull") || pattern.includes("lat pulldown")) {
       const pullUp = 1.1 + c * 0.5;
       if (lArmRef.current) lArmRef.current.rotation.x = pullUp;
@@ -258,24 +269,6 @@ function BoneRiggedMannequin({
       if (rShinRef.current) rShinRef.current.rotation.x = lunge * 0.9;
       if (rootRef.current) rootRef.current.position.y = -lunge * 0.3;
 
-    } else if (pattern.includes("hip thrust") || pattern.includes("hip hinge")) {
-      const thrust = Math.max(0, c) * 0.7;
-      if (rootRef.current) { rootRef.current.position.set(0, -0.1 + thrust * 0.35, 0); rootRef.current.rotation.x = -thrust * 0.6; }
-      if (lLegRef.current) lLegRef.current.rotation.x = thrust * 0.5;
-      if (rLegRef.current) rLegRef.current.rotation.x = thrust * 0.5;
-
-    } else if (pattern.includes("push-up") || pattern.includes("pushup")) {
-      const pushY = 0.12 + c * 0.18;
-      if (rootRef.current) { rootRef.current.rotation.x = -Math.PI / 2.4; rootRef.current.position.set(0, pushY, 0); }
-      const arm = 0.3 + c * 0.38;
-      if (lArmRef.current) lArmRef.current.rotation.x = arm;
-      if (rArmRef.current) rArmRef.current.rotation.x = arm;
-
-    } else if (pattern.includes("plank") || pattern.includes("core")) {
-      if (rootRef.current) { rootRef.current.rotation.x = -Math.PI / 2.2; rootRef.current.position.set(0, 0.1 + c2 * 0.02, 0); }
-      if (lArmRef.current) lArmRef.current.rotation.x = 0.55;
-      if (rArmRef.current) rArmRef.current.rotation.x = 0.55;
-
     } else if (pattern.includes("curl")) {
       const flex = 0.35 + c * 0.88;
       if (lArmRef.current) lArmRef.current.rotation.x = flex;
@@ -289,10 +282,11 @@ function BoneRiggedMannequin({
 
     if (isPlaying) {
       const pulse = (Math.sin(t.current * 3.0) * 0.5 + 0.5);
-      (mats.chest as any).emissiveIntensity = primary.some(m => m.includes("chest")) ? 0.5 + pulse * 1.4 : 0.05;
-      (mats.back as any).emissiveIntensity = primary.some(m => m.includes("back")) ? 0.5 + pulse * 1.4 : 0.05;
-      (mats.shoulders as any).emissiveIntensity = primary.some(m => m.includes("shoulder")) ? 0.5 + pulse * 1.4 : 0.05;
+      (mats.chest as any).emissiveIntensity = primary.some(m => m.includes("chest") || m.includes("pectoralis")) ? 0.5 + pulse * 1.4 : 0.05;
+      (mats.back as any).emissiveIntensity = primary.some(m => m.includes("back") || m.includes("lat")) ? 0.5 + pulse * 1.4 : 0.05;
+      (mats.shoulders as any).emissiveIntensity = primary.some(m => m.includes("shoulder") || m.includes("deltoid")) ? 0.5 + pulse * 1.4 : 0.05;
       (mats.bicep as any).emissiveIntensity = primary.some(m => ["arm","bicep","curl"].some(k => m.includes(k))) ? 0.5 + pulse * 1.2 : 0.05;
+      (mats.tricep as any).emissiveIntensity = primary.some(m => ["tricep","extension"].some(k => m.includes(k))) ? 0.5 + pulse * 1.4 : 0.05;
       (mats.quads as any).emissiveIntensity = primary.some(m => ["quad","leg","thigh"].some(k => m.includes(k))) ? 0.5 + pulse * 1.4 : 0.05;
       (mats.glutes as any).emissiveIntensity = primary.some(m => ["glute","hip"].some(k => m.includes(k))) ? 0.5 + pulse * 1.4 : 0.05;
     }
@@ -413,11 +407,8 @@ function GroundPlane() {
         mixBlur={1}
         mixStrength={40}
         roughness={1}
-        depthScale={1.2}
-        minDepthThreshold={0.4}
-        maxDepthThreshold={1.4}
-        color="#050a18"
         metalness={0.6}
+        color="#050a18"
         mirror={0}
       />
     </mesh>
@@ -439,6 +430,7 @@ export function GLTFExerciseViewer({
   const [resolvedMedia, setResolvedMedia] = useState<Record<string, string>>({});
   const [isPlaying, setIsPlaying] = useState(autoPlay);
   const [mediaLoading, setMediaLoading] = useState(false);
+  const [imgErrorState, setImgErrorState] = useState<Record<string, boolean>>({});
 
   useEffect(() => {
     let mounted = true;
@@ -459,12 +451,16 @@ export function GLTFExerciseViewer({
     return () => { mounted = false; };
   }, [exercise.id]);
 
+  const apiId = resolveExerciseDbId(exercise.id, exercise.name);
+
   const vitalUrl = resolvedMedia.vital || exercise.vitalMp4Url || `/fitness-assets/vital/free/animations/0051.mp4`;
   const workoutXUrl = resolvedMedia.workoutX || "https://api.workoutx.co/v1/stream/demo.mp4";
+  
   const freeDbUrl = resolvedMedia.freeDb || exercise.freeExerciseDbUrl
-    || `https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/${exercise.id}/0.jpg`;
+    || `https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Barbell_Bench_Press/0.jpg`;
+
   const exerciseDbUrl = resolvedMedia.exerciseDb || exercise.exerciseDbUrl
-    || `https://raw.githubusercontent.com/exercisedb/exercisedb-api/main/gifs/${exercise.id}.gif`;
+    || `https://raw.githubusercontent.com/exercisedb/exercisedb-api/main/gifs/${apiId}.gif`;
 
   const tabs: { id: ViewMode; label: string; activeColor: string }[] = [
     { id: "3d", label: "3D Live", activeColor: "bg-[#38bdf8] text-slate-950" },
@@ -482,7 +478,7 @@ export function GLTFExerciseViewer({
         {tabs.map(tab => (
           <button
             key={tab.id}
-            onClick={() => setViewMode(tab.id)}
+            onClick={() => { setViewMode(tab.id); setImgErrorState({}); }}
             className={`px-2.5 py-1 rounded-lg text-[10px] font-extrabold transition-all shrink-0 ${
               viewMode === tab.id ? tab.activeColor + " shadow-md scale-105" : "text-white/50 hover:text-white"
             }`}
@@ -531,7 +527,6 @@ export function GLTFExerciseViewer({
           />
           <div className="absolute bottom-4 left-4 z-10 bg-emerald-900/80 backdrop-blur-sm rounded-lg px-3 py-1 text-[10px] font-bold text-emerald-300 border border-emerald-500/30 flex items-center gap-1.5">
             <span>📹 Local Vital Animations Pack</span>
-            <span className="opacity-60">• D:\project detailed\fitness ai\Vital Animations</span>
           </div>
         </div>
       )}
@@ -557,12 +552,9 @@ export function GLTFExerciseViewer({
                   Authenticated via Key: <code className="text-amber-400/80 bg-black/40 px-1.5 py-0.5 rounded">wx_9a2f05e9...</code>
                 </p>
               </div>
-              <div className="text-[11px] text-white/40 bg-slate-900 border border-white/10 rounded-lg p-3 max-w-md">
-                Resolving dynamic video stream for <strong className="text-white">{exercise.name}</strong> from WorkoutX API server…
-              </div>
             </div>
           )}
-          <div className="absolute bottom-4 left-4 z-10 bg-amber-900/80 backdrop-blur-sm rounded-lg px-3 py-1 text-[10px] font-bold text-amber-300 border border-amber-500/30 flex items-center gap-1">
+          <div className="absolute bottom-4 left-4 z-10 bg-amber-900/80 backdrop-blur-sm rounded-lg px-3 py-1 text-[10px] font-bold text-amber-300 border border-amber-500/30">
             <span>🔑 WorkoutX API Key Connected</span>
           </div>
         </div>
@@ -572,11 +564,11 @@ export function GLTFExerciseViewer({
       {viewMode === "free_db" && (
         <div className="w-full h-full flex items-center justify-center bg-slate-900 p-4">
           <img
-            src={freeDbUrl}
+            src={imgErrorState["free_db"] ? `https://raw.githubusercontent.com/exercisedb/exercisedb-api/main/gifs/${apiId}.gif` : freeDbUrl}
             alt={exercise.name}
             className="max-h-full max-w-full object-contain rounded-xl border border-white/10 shadow-2xl"
-            onError={(e) => {
-              (e.target as HTMLImageElement).src = "https://images.unsplash.com/photo-1517838277536-f5f99be501cd?q=80&w=800&auto=format&fit=crop";
+            onError={() => {
+              setImgErrorState(p => ({ ...p, free_db: true }));
             }}
           />
           <div className="absolute bottom-4 left-4 z-10 bg-sky-900/70 backdrop-blur-sm rounded-lg px-3 py-1 text-[10px] font-bold text-sky-300 border border-sky-500/30">
@@ -589,15 +581,15 @@ export function GLTFExerciseViewer({
       {viewMode === "exercise_db" && (
         <div className="w-full h-full flex items-center justify-center bg-slate-900 p-4">
           <img
-            src={exerciseDbUrl}
+            src={imgErrorState["exercise_db"] ? `https://raw.githubusercontent.com/exercisedb/exercisedb-api/main/gifs/0026.gif` : exerciseDbUrl}
             alt={exercise.name}
             className="max-h-full max-w-full object-contain rounded-xl border border-white/10 shadow-2xl"
-            onError={(e) => {
-              (e.target as HTMLImageElement).src = "https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=800&auto=format&fit=crop";
+            onError={() => {
+              setImgErrorState(p => ({ ...p, exercise_db: true }));
             }}
           />
           <div className="absolute bottom-4 left-4 z-10 bg-purple-900/70 backdrop-blur-sm rounded-lg px-3 py-1 text-[10px] font-bold text-purple-300 border border-purple-500/30">
-            🎞️ ExerciseDB Animated GIF
+            🎞️ ExerciseDB Animated GIF ({apiId})
           </div>
         </div>
       )}
@@ -609,12 +601,6 @@ export function GLTFExerciseViewer({
             <span className="text-sm animate-breathe">🎯</span>
             <span>{exercise.postureCue}</span>
           </div>
-        </div>
-      )}
-
-      {mediaLoading && viewMode !== "3d" && (
-        <div className="absolute inset-0 flex items-center justify-center bg-black/40 z-20">
-          <div className="w-8 h-8 border-2 border-cyan-400/30 border-t-cyan-400 rounded-full animate-spin" />
         </div>
       )}
     </div>
