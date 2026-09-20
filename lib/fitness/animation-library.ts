@@ -3,7 +3,7 @@ import fs from "fs";
 import { resolveExerciseDbId, getExerciseDbGifUrl } from "./exercise-db-mapper";
 import { getFreeDbImageUrls } from "./free-db-mapper";
 
-export type AnimationSource = "vital" | "free_exercise_db" | "exercisedb" | "workoutx" | "none";
+export type AnimationSource = "vital" | "free_exercise_db" | "exercisedb" | "none";
 
 export interface AnimationMedia {
   primaryUrl: string;
@@ -12,7 +12,6 @@ export interface AnimationMedia {
   vital?: { mp4Url: string; videoIndex: number; available: boolean };
   freeExerciseDb?: { imageUrl0: string; imageUrl1: string; available: boolean };
   exerciseDb?: { gifUrl: string; apiExerciseId?: string; available: boolean };
-  workoutX?: { videoUrl?: string; thumbnailUrl?: string; apiExerciseId?: string; available: boolean };
 }
 
 interface VitalExerciseEntry {
@@ -49,32 +48,9 @@ function vitalIndexForExercise(exerciseId: string): number {
   return 51 + (Math.abs(hash) % 50);
 }
 
-const WORKOUTX_BASE = "https://api.workoutx.co/v1";
-interface WxEx { id: string; name: string; gifUrl?: string; videoUrl?: string; }
-const _wxCache = new Map<string, WxEx>();
-
-async function fetchWx(name: string): Promise<WxEx | null> {
-  const key = process.env.WORKOUTX_API_KEY;
-  if (!key) return null;
-  const k = name.toLowerCase();
-  if (_wxCache.has(k)) return _wxCache.get(k)!;
-  try {
-    const res = await fetch(`${WORKOUTX_BASE}/exercises?name=${encodeURIComponent(name)}&limit=1`, {
-      headers: { Authorization: `Bearer ${key}`, "X-API-Key": key },
-      next: { revalidate: 3600 },
-    });
-    if (!res.ok) return null;
-    const data = await res.json();
-    const ex = Array.isArray(data) ? data[0] : data?.exercises?.[0] || data?.data?.[0] || null;
-    if (ex) _wxCache.set(k, ex);
-    return ex || null;
-  } catch { return null; }
-}
-
 export async function resolveAnimationMedia(
   exerciseId: string,
-  exerciseName: string,
-  opts: { includeWorkoutX?: boolean } = {}
+  exerciseName: string
 ): Promise<AnimationMedia> {
   const idx = vitalIndexForExercise(exerciseId);
   const vitalUrl = `/fitness-assets/vital/free/animations/${String(idx).padStart(4, "0")}.mp4`;
@@ -83,23 +59,19 @@ export async function resolveAnimationMedia(
   const apiId = resolveExerciseDbId(exerciseId, exerciseName);
   const gifUrl = getExerciseDbGifUrl(exerciseId, exerciseName);
 
-  const wx = opts.includeWorkoutX !== false ? await fetchWx(exerciseName) : null;
-  const primary = wx?.videoUrl || vitalUrl;
-  const primaryType: AnimationMedia["primaryType"] = wx?.videoUrl ? "mp4" : "mp4";
-  const primarySource: AnimationSource = wx?.videoUrl ? "workoutx" : "vital";
-
   return {
-    primaryUrl: primary, primaryType, primarySource,
+    primaryUrl: vitalUrl,
+    primaryType: "mp4",
+    primarySource: "vital",
     vital: { mp4Url: vitalUrl, videoIndex: idx, available: true },
     freeExerciseDb: { imageUrl0: freeDbImgs.start, imageUrl1: freeDbImgs.end, available: true },
     exerciseDb: { gifUrl, apiExerciseId: apiId, available: true },
-    workoutX: { videoUrl: wx?.videoUrl, thumbnailUrl: wx?.gifUrl, apiExerciseId: wx?.id, available: !!wx },
   };
 }
 
 export class AnimationLibrary {
-  static async resolve(id: string, name: string, opts?: { includeWorkoutX?: boolean }): Promise<AnimationMedia> {
-    return resolveAnimationMedia(id, name, opts);
+  static async resolve(id: string, name: string): Promise<AnimationMedia> {
+    return resolveAnimationMedia(id, name);
   }
   static getVitalManifest() { return loadVitalManifest(); }
   static vitalMp4Url(index: number): string {

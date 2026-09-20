@@ -1,4 +1,4 @@
-﻿import { NextRequest, NextResponse } from "next/server";
+import { NextRequest, NextResponse } from "next/server";
 import { AnimationLibrary, resolveAnimationMedia } from "@/lib/fitness/animation-library";
 import { EXERCISE_LIBRARY } from "@/lib/fitness/exercise-data";
 
@@ -12,7 +12,7 @@ export async function GET(req: NextRequest) {
     if (exerciseId) {
       const ex = EXERCISE_LIBRARY[exerciseId];
       const name = ex?.name || exerciseId.replace(/-/g, " ");
-      const media = await resolveAnimationMedia(exerciseId, name, { includeWorkoutX: true });
+      const media = await resolveAnimationMedia(exerciseId, name);
       return NextResponse.json({
         success: true,
         exercise: {
@@ -32,7 +32,6 @@ export async function GET(req: NextRequest) {
           vital: { label: "Vital Animations MP4", url: media.vital?.mp4Url, type: "video/mp4", available: media.vital?.available },
           freeExerciseDb: { label: "Free Exercise DB", urlStart: media.freeExerciseDb?.imageUrl0, urlEnd: media.freeExerciseDb?.imageUrl1, type: "image/jpg", available: media.freeExerciseDb?.available },
           exerciseDb: { label: "ExerciseDB Animated GIF", url: media.exerciseDb?.gifUrl, type: "image/gif", available: media.exerciseDb?.available, apiId: media.exerciseDb?.apiExerciseId },
-          workoutX: { label: "WorkoutX", videoUrl: media.workoutX?.videoUrl, thumbnailUrl: media.workoutX?.thumbnailUrl, available: media.workoutX?.available },
         },
       });
     }
@@ -61,8 +60,8 @@ export async function GET(req: NextRequest) {
       secondaryMuscles: ex.secondaryMuscles,
       media: {
         vital: AnimationLibrary.vitalMp4Url(51 + (ex.id.split("").reduce((a, c) => a + c.charCodeAt(0), 0) % 50)),
-        freeExerciseDb: AnimationLibrary.freeDbImageUrls(ex.id),
-        exerciseDb: AnimationLibrary.exerciseDbGifUrl(ex.id),
+        freeExerciseDb: AnimationLibrary.freeDbImageUrls(ex.id, ex.name),
+        exerciseDb: AnimationLibrary.exerciseDbGifUrl(ex.id, ex.name),
       },
     }));
 
