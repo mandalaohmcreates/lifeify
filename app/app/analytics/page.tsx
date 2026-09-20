@@ -1,7 +1,7 @@
 import React from "react";
 import { getCurrentUser } from "@/lib/auth";
 import { computeAnalytics } from "@/services/analytics";
-import { AnalyticsClient } from "@/app/features/analytics/analytics-client";
+import { AnalyticsClient } from "@/app/analytics/analytics-client";
 
 export const metadata = {
   title: "Health Analytics & Insights | LIFEIFY",
@@ -10,5 +10,5 @@ export const metadata = {
 export default async function AppAnalyticsPage() {
   const user = await getCurrentUser();
   const data = await computeAnalytics(user?.id, "30d");
-  return <AnalyticsClient initialData={{ ok: true, ...data }} />;
+  return <AnalyticsClient analytics={data as any} />;
 }

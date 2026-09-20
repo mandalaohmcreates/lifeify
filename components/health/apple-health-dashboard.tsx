@@ -2,7 +2,6 @@
 
 import React, { useState, useMemo } from "react";
 import Link from "next/link";
-import { FeatureSpec } from "@/lib/features/types";
 import { AIInsightWrapper } from "@/components/dashboard/ai-insight-wrapper";
 
 interface AppleHealthDashboardProps {
@@ -44,7 +43,7 @@ interface AppleHealthDashboardProps {
     takenAt: Date | string;
   } | null;
   connectedDevicesCount: number;
-  allFeatures: FeatureSpec[];
+  allFeatures?: any[];
 }
 
 export function AppleHealthDashboard({
@@ -87,7 +86,7 @@ export function AppleHealthDashboard({
 
   // Apple Health's 14 Canonical Health Domains covering all 316 V1+V2 Features
   const appleHealthDomains = useMemo(() => {
-    const v1v2Features = allFeatures.filter((f) => f.version === "V1" || f.version === "V2");
+    const v1v2Features = (allFeatures || []).filter((f: any) => f.version === "V1" || f.version === "V2");
 
     return [
       {

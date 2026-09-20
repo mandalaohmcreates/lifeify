@@ -3,21 +3,19 @@ import { requireUser } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { calculateHealthScore } from "@/services/health-score";
 import { getTodaySummary } from "@/services/logs";
-import { getAllFeatures } from "@/lib/features/registry";
 import { AppleHealthDashboard } from "@/components/health/apple-health-dashboard";
 
 export const metadata = {
   title: "Dashboard | LIFEIFY Personal Health OS",
-  description: "Minimalist Apple Health-inspired dashboard and complete 316-feature clinical directory.",
+  description: "Minimalist Apple Health-inspired dashboard.",
 };
 
 export default async function DashboardPage() {
   const user = await requireUser();
 
-  const [healthScoreData, todaySummary, allFeatures] = await Promise.all([
+  const [healthScoreData, todaySummary] = await Promise.all([
     calculateHealthScore(user.id),
     getTodaySummary(user.id),
-    getAllFeatures(),
   ]);
 
   const todayStart = new Date();
@@ -57,7 +55,6 @@ export default async function DashboardPage() {
       pendingDoses={pendingDoses}
       latestBp={formattedBp}
       connectedDevicesCount={connectedDevicesCount}
-      allFeatures={allFeatures}
     />
   );
 }

@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -23,14 +23,12 @@ export const NAV_SECTIONS: NavSection[] = [
       { href: "/app/health-intelligence", label: "Health Intelligence", emoji: "⚡", badge: "CORE" },
       { href: "/app/dashboard", label: "Overview", emoji: "🏠" },
       { href: "/app/plans/fitness", label: "Fitness AI", emoji: "🏃", badge: "AI" },
-      { href: "/fitness-player", label: "3D Workout Studio", emoji: "🦾", badge: "3D" },
       { href: "/app/nutrition", label: "Nutrition AI", emoji: "🥗", badge: "AI" },
       { href: "/app/timeline", label: "Health Timeline", emoji: "📅" },
       { href: "/app/calendar", label: "Health Calendar", emoji: "🗓️" },
       { href: "/app/goals", label: "Health Goals", emoji: "🎯" },
       { href: "/app/achievements", label: "XP & Badges", emoji: "🏆" },
       { href: "/app/analytics", label: "Analytics & Trends", emoji: "📊" },
-      { href: "/app/features", label: "414 Feature Hub", emoji: "✨", badge: "414" },
       { href: "/app/insights", label: "Clinical Intelligence", emoji: "🧠" },
       { href: "/app/wearables", label: "Wearables & Vitals", emoji: "⌚" },
       { href: "/app/plans", label: "Personalized Plans", emoji: "📋" },
