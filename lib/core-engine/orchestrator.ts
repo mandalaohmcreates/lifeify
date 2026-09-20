@@ -61,10 +61,10 @@ if (!globalHealthStores.__lififyHealthStores) {
 }
 
 export class AIHealthIntelligenceEngine {
-  private workoutsStore = globalHealthStores.__lififyHealthStores.workoutsStore;
-  private sleepStore = globalHealthStores.__lififyHealthStores.sleepStore;
-  private medicationStore = globalHealthStores.__lififyHealthStores.medicationStore;
-  private symptomStore = globalHealthStores.__lififyHealthStores.symptomStore;
+  private workoutsStore = globalHealthStores.__lififyHealthStores!.workoutsStore;
+  private sleepStore = globalHealthStores.__lififyHealthStores!.sleepStore;
+  private medicationStore = globalHealthStores.__lififyHealthStores!.medicationStore;
+  private symptomStore = globalHealthStores.__lififyHealthStores!.symptomStore;
 
   constructor() {
     this.setupEventListeners();

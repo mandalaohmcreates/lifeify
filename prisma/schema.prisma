@@ -9,94 +9,107 @@ datasource db {
 
 // ============ AUTH ============
 model User {
-  id            String   @id @default(cuid())
-  phone         String?  @unique
-  email         String?  @unique
-  name          String?
-  role          String   @default("user") // user, doctor, caregiver, admin
-  createdAt     DateTime @default(now())
-  updatedAt     DateTime @updatedAt
-  onboardingComplete Boolean @default(false)
-  plan          String   @default("FREE")
-  status        String   @default("ACTIVE")
+  id                 String   @id @default(cuid())
+  phone              String?  @unique
+  email              String?  @unique
+  name               String?
+  role               String   @default("user") // user, doctor, caregiver, admin
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+  onboardingComplete Boolean  @default(false)
+  plan               String   @default("FREE")
+  status             String   @default("ACTIVE")
 
-  profile              HealthProfile?
-  healthProfile        HealthProfile?       @relation("UserHealthProfileAlias")
-  lifestyle            LifestyleProfile?
-  lifestyleProfile     LifestyleProfile?    @relation("UserLifestyleProfileAlias")
-  consents             Consent[]
-  familyMembers        FamilyMember[]
-  familyOwned          Family[]             @relation("FamilyOwner")
-  otpCodes             OtpCode[]
-  familyHistory        FamilyMedicalHistory[]
-  subjectPermissions   SubjectPermission[]
-  healthLogs           HealthLog[]
-  foods                FoodLog[]
-  vitalReadings        VitalReading[]
-  healthScores         HealthScore[]
-  medicalRecords       MedicalRecord[]
-  medicalFiles         MedicalFile[]
-  prescriptions        Prescription[]
-  medications          Medication[]
-  medicationSchedules  MedicationSchedule[] @relation("UserSchedules")
-  medicationDoses      MedicationDose[]
-  medicationStocks     MedicationStock[]
-  medicationAllergies  MedicationAllergy[]
+  profile                 HealthProfile?
+  healthProfile           HealthProfile?           @relation("UserHealthProfileAlias")
+  lifestyle               LifestyleProfile?
+  lifestyleProfile        LifestyleProfile?        @relation("UserLifestyleProfileAlias")
+  consents                Consent[]
+  familyMembers           FamilyMember[]
+  familyOwned             Family[]                 @relation("FamilyOwner")
+  otpCodes                OtpCode[]
+  familyHistory           FamilyMedicalHistory[]
+  subjectPermissions      SubjectPermission[]
+  healthLogs              HealthLog[]
+  foods                   FoodLog[]
+  vitalReadings           VitalReading[]
+  healthScores            HealthScore[]
+  medicalRecords          MedicalRecord[]
+  medicalFiles            MedicalFile[]
+  prescriptions           Prescription[]
+  medications             Medication[]
+  medicationSchedules     MedicationSchedule[]     @relation("UserSchedules")
+  medicationDoses         MedicationDose[]
+  medicationStocks        MedicationStock[]
+  medicationAllergies     MedicationAllergy[]
   medicineDuplicateAlerts MedicineDuplicateAlert[]
-  medCheckins          MedCheckin[]
-  checkIns             DailyCheckIn[]
-  checkInResponses     CheckInResponse[]
-  sideEffects          SideEffect[]
-  adrReports           ADRReport[]
-  followUps            FollowUp[]
-  conditions           Condition[]
-  emergencyCard        EmergencyMedicalCard?
-  emergencyAccess      EmergencyAccessLog[]
-  emergencyContacts    EmergencyContact[]
-  notifications        Notification[]
-  auditLogs            AuditLog[]
-  healthGoals          HealthGoal[]
-  healthGoalProgress   HealthGoalProgress[]
-  usageCounters        UsageCounter[]
-  subscription         Subscription?
-  payments             Payment[]
-  gamification         GamificationProfile?
-  badges               UserBadge[]
-  appointmentsAsPatient Appointment[]       @relation("PatientAppointments")
-  appointmentsAsDoctor  Appointment[]       @relation("DoctorAppointments")
-  doctorNotes          DoctorNote[]
-  doctorProfile        DoctorProfile?
-  fitnessPlans         FitnessPlan[]
-  nutritionPlans       NutritionPlan[]
-  sleepPlans           SleepPlan[]
-  dataSources          HealthDataSource[]
-  healthMetrics        HealthMetric[]
-  voiceLogs            VoiceLog[]
-  aiConversations      AIConversation[]
-  exportRequests       DataExportRequest[]
-  rpmEnrollmentsAsPatient RpmEnrollment[]    @relation("PatientRpm")
-  rpmEnrollmentsAsDoctor  RpmEnrollment[]    @relation("DoctorRpm")
+  medCheckins             MedCheckin[]
+  checkIns                DailyCheckIn[]
+  checkInResponses        CheckInResponse[]
+  sideEffects             SideEffect[]
+  adrReports              ADRReport[]
+  followUps               FollowUp[]
+  conditions              Condition[]
+  emergencyCard           EmergencyMedicalCard?
+  emergencyAccess         EmergencyAccessLog[]
+  emergencyContacts       EmergencyContact[]
+  notifications           Notification[]
+  auditLogs               AuditLog[]
+  healthGoals             HealthGoal[]
+  healthGoalProgress      HealthGoalProgress[]
+  usageCounters           UsageCounter[]
+  subscription            Subscription?
+  payments                Payment[]
+  gamification            GamificationProfile?
+  badges                  UserBadge[]
+  appointmentsAsPatient   Appointment[]            @relation("PatientAppointments")
+  appointmentsAsDoctor    Appointment[]            @relation("DoctorAppointments")
+  doctorNotes             DoctorNote[]
+  doctorProfile           DoctorProfile?
+  fitnessPlans            FitnessPlan[]
+  nutritionPlans          NutritionPlan[]
+  sleepPlans              SleepPlan[]
+  dataSources             HealthDataSource[]
+  healthMetrics           HealthMetric[]
+  voiceLogs               VoiceLog[]
+  aiConversations         AIConversation[]
+  exportRequests          DataExportRequest[]
+  rpmEnrollmentsAsPatient RpmEnrollment[]          @relation("PatientRpm")
+  rpmEnrollmentsAsDoctor  RpmEnrollment[]          @relation("DoctorRpm")
   rpmAlerts               RpmAlert[]
   orgMemberships          OrgMember[]
   labBookings             LabBooking[]
   pharmacyOrders          PharmacyOrder[]
   riskAssessments         DiseaseRiskAssessment[]
+  fitnessProfile          FitnessProfile?
+  workoutPlans            WorkoutPlan[]
+  workoutSessions         WorkoutSession[]
+  trainingReadinesses     TrainingReadiness[]
+  nutritionProfile        NutritionProfile?
+  nutritionTarget         NutritionTarget?
+  waterLogs               WaterLog[]
+  weightLogs              WeightLog[]
+  masterMealPlans         MasterMealPlan[]
+  masterGroceryLists      MasterGroceryList[]
+  workoutFeedbacks        WorkoutFeedback[]
+  devices                 Device[]
+  syncEvents              SyncEvent[]
 
   @@index([phone])
   @@index([email])
 }
 
 model OtpCode {
-  id          String    @id @default(cuid())
-  userId      String?
-  user        User?     @relation(fields: [userId], references: [id], onDelete: Cascade)
-  phone       String
-  phoneHash   String?
-  codeHash    String
-  attempts    Int       @default(0)
-  expiresAt   DateTime
-  consumedAt  DateTime?
-  createdAt   DateTime  @default(now())
+  id         String    @id @default(cuid())
+  userId     String?
+  user       User?     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  phone      String
+  phoneHash  String?
+  codeHash   String
+  attempts   Int       @default(0)
+  expiresAt  DateTime
+  consumedAt DateTime?
+  createdAt  DateTime  @default(now())
 
   @@index([phone])
   @@index([phoneHash, expiresAt])
@@ -110,9 +123,9 @@ model HealthProfile {
   user               User     @relation(fields: [userId], references: [id], onDelete: Cascade)
   userAlias          User?    @relation("UserHealthProfileAlias", fields: [userId], references: [id], onDelete: Cascade)
   age                Int?
-  sex                String?  // male, female, other
-  height             Float?   // cm
-  weight             Float?   // kg
+  sex                String? // male, female, other
+  height             Float? // cm
+  weight             Float? // kg
   heightCm           Float?
   weightKg           Float?
   bloodGroup         String?
@@ -135,14 +148,14 @@ model LifestyleProfile {
   userId        String   @unique
   user          User     @relation(fields: [userId], references: [id], onDelete: Cascade)
   userAlias     User?    @relation("UserLifestyleProfileAlias", fields: [userId], references: [id], onDelete: Cascade)
-  activity      String?  // sedentary, light, moderate, active
-  diet          String?  // veg, vegan, nonveg, jain
+  activity      String? // sedentary, light, moderate, active
+  diet          String? // veg, vegan, nonveg, jain
   activityLevel String?
   dietType      String?
   smoking       Boolean?
   alcohol       Boolean?
-  sleepGoal     Int?     // hours
-  waterGoal     Int?     // ml
+  sleepGoal     Int? // hours
+  waterGoal     Int? // ml
   sleepTargetH  Float?   @default(8)
   waterTargetMl Int      @default(2000)
   stepTarget    Int      @default(6000)
@@ -154,7 +167,7 @@ model Consent {
   id        String    @id @default(cuid())
   userId    String
   user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
-  type      String    // data_processing, medical_storage, emergency_card, analytics, ai_processing
+  type      String // data_processing, medical_storage, emergency_card, analytics, ai_processing
   version   String    @default("1.0")
   granted   Boolean   @default(true)
   grantedAt DateTime  @default(now())
@@ -189,44 +202,44 @@ model HealthLog {
   endTime   DateTime?
   loggedAt  DateTime? @default(now())
   source    String    @default("manual") // manual, phone, watch, apple_health, google_health_connect
-  metadata  String?   // JSON
+  metadata  String? // JSON
   createdAt DateTime  @default(now())
 
   @@index([userId, type, startTime])
 }
 
 model Food {
-  id          String   @id @default(cuid())
-  name        String
-  nameHi      String?
-  category    String?
-  region      String?  // indian, global
-  servingSize  Float    @default(100)
-  servingUnit  String   @default("g")
-  servingLabel String   @default("1 serving")
+  id           String  @id @default(cuid())
+  name         String
+  nameHi       String?
+  category     String?
+  region       String? // indian, global
+  servingSize  Float   @default(100)
+  servingUnit  String  @default("g")
+  servingLabel String  @default("1 serving")
   calories     Float
-  protein     Float    @default(0)
-  carbs       Float    @default(0)
-  fat         Float    @default(0)
-  fiber       Float    @default(0)
-  tags        String?  // JSON: veg, vegan, jain, gluten_free
-  aliases     String?  // JSON
+  protein      Float   @default(0)
+  carbs        Float   @default(0)
+  fat          Float   @default(0)
+  fiber        Float   @default(0)
+  tags         String? // JSON: veg, vegan, jain, gluten_free
+  aliases      String? // JSON
 
   @@index([name])
 }
 
 model FoodLog {
-  id        String   @id @default(cuid())
-  userId    String
-  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
-  foodId    String?
-  foodName  String
-  portion   Float    @default(1)
-  calories  Float
-  protein   Float
-  carbs     Float
-  fat       Float
-  loggedAt  DateTime @default(now())
+  id       String   @id @default(cuid())
+  userId   String
+  user     User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  foodId   String?
+  foodName String
+  portion  Float    @default(1)
+  calories Float
+  protein  Float
+  carbs    Float
+  fat      Float
+  loggedAt DateTime @default(now())
 
   @@index([userId, loggedAt])
 }
@@ -236,7 +249,7 @@ model HealthScore {
   userId       String
   user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
   score        Int
-  components   String   // JSON: {sleep, hydration, activity, mood, medication, vitals}
+  components   String // JSON: {sleep, hydration, activity, mood, medication, vitals}
   calculatedAt DateTime @default(now())
 
   @@index([userId, calculatedAt])
@@ -244,23 +257,23 @@ model HealthScore {
 
 // ============ MEDICAL RECORDS ============
 model MedicalRecord {
-  id         String        @id @default(cuid())
+  id         String       @id @default(cuid())
   userId     String
-  user       User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  user       User         @relation(fields: [userId], references: [id], onDelete: Cascade)
   title      String
-  type       String        @default("prescription") // prescription, lab_report, imaging, discharge, other
+  type       String       @default("prescription") // prescription, lab_report, imaging, discharge, other
   recordType String?
-  date       DateTime      @default(now())
+  date       DateTime     @default(now())
   recordDate DateTime?
   notes      String?
   fileId     String?
-  file       MedicalFile?  @relation(fields: [fileId], references: [id])
+  file       MedicalFile? @relation(fields: [fileId], references: [id])
   fileUrl    String?
   fileType   String?
   mimeType   String?
   sizeBytes  Int?
   ocrText    String?
-  createdAt  DateTime      @default(now())
+  createdAt  DateTime     @default(now())
 
   prescriptions Prescription[]
 
@@ -277,7 +290,7 @@ model MedicalFile {
   sha256    String
   createdAt DateTime @default(now())
 
-  records   MedicalRecord[]
+  records MedicalRecord[]
 }
 
 model Prescription {
@@ -342,9 +355,9 @@ model FollowUp {
 
 // ============ MEDICATION ============
 model Medication {
-  id               String     @id @default(cuid())
+  id               String        @id @default(cuid())
   userId           String
-  user             User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  user             User          @relation(fields: [userId], references: [id], onDelete: Cascade)
   prescriptionId   String?
   prescription     Prescription? @relation(fields: [prescriptionId], references: [id])
   name             String
@@ -353,45 +366,45 @@ model Medication {
   activeIngredient String?
   dose             String?
   doseUnit         String?
-  form             String?    // tablet, capsule, syrup, injection
+  form             String? // tablet, capsule, syrup, injection
   strength         String?
-  frequency        String     @default("OD")
-  timesOfDay       String     @default("[]")
+  frequency        String        @default("OD")
+  timesOfDay       String        @default("[]")
   durationDays     Int?
   condition        String?
   instructions     String?
   prescribedBy     String?
-  startDate        DateTime   @default(now())
+  startDate        DateTime      @default(now())
   endDate          DateTime?
-  status           String     @default("active") // active, paused, completed, archived
-  active           Boolean    @default(true)
+  status           String        @default("active") // active, paused, completed, archived
+  active           Boolean       @default(true)
   archivedAt       DateTime?
-  createdAt        DateTime   @default(now())
-  updatedAt        DateTime   @updatedAt
+  createdAt        DateTime      @default(now())
+  updatedAt        DateTime      @updatedAt
 
-  schedule         MedicationSchedule[]
-  doses            MedicationDose[]
-  stock            MedicationStock?
-  sideEffects      SideEffect[]
-  adrReports       ADRReport[]
+  schedule    MedicationSchedule[]
+  doses       MedicationDose[]
+  stock       MedicationStock?
+  sideEffects SideEffect[]
+  adrReports  ADRReport[]
 
   @@index([userId, status])
 }
 
 model MedicationSchedule {
-  id           String           @id @default(cuid())
+  id           String     @id @default(cuid())
   medicationId String
-  medication   Medication       @relation(fields: [medicationId], references: [id], onDelete: Cascade)
+  medication   Medication @relation(fields: [medicationId], references: [id], onDelete: Cascade)
   userId       String
-  user         User             @relation("UserSchedules", fields: [userId], references: [id], onDelete: Cascade)
-  slot         String?          // MORNING | AFTERNOON | EVENING | NIGHT | CUSTOM
-  timeOfDay    String?          // morning, afternoon, evening, night, custom
-  time         String           // HH:mm
-  dose         Float            @default(1)
-  doseUnit     String           @default("tablet")
-  daysOfWeek   String?          // JSON array of 0-6
+  user         User       @relation("UserSchedules", fields: [userId], references: [id], onDelete: Cascade)
+  slot         String? // MORNING | AFTERNOON | EVENING | NIGHT | CUSTOM
+  timeOfDay    String? // morning, afternoon, evening, night, custom
+  time         String // HH:mm
+  dose         Float      @default(1)
+  doseUnit     String     @default("tablet")
+  daysOfWeek   String? // JSON array of 0-6
 
-  doses        MedicationDose[]
+  doses MedicationDose[]
 
   @@index([medicationId])
   @@index([userId])
@@ -442,7 +455,7 @@ model MedicationAllergy {
   name      String   @default("")
   saltName  String?
   substance String?
-  severity  String?  // mild, moderate, severe
+  severity  String? // mild, moderate, severe
   reaction  String?
   notes     String?
   createdAt DateTime @default(now())
@@ -463,46 +476,46 @@ model DrugReference {
 }
 
 model MedicineDuplicateAlert {
-  id            String      @id @default(cuid())
+  id            String   @id @default(cuid())
   userId        String
-  user          User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  user          User     @relation(fields: [userId], references: [id], onDelete: Cascade)
   medicationAId String
   medicationBId String
   ingredient    String
-  acknowledged  Boolean     @default(false)
-  createdAt     DateTime    @default(now())
+  acknowledged  Boolean  @default(false)
+  createdAt     DateTime @default(now())
 
   @@index([userId])
 }
 
 model MedCheckin {
-  id           String     @id @default(cuid())
+  id           String   @id @default(cuid())
   userId       String
-  user         User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
   medicationId String?
   weekNumber   Int
   feelingScore Int
   sideEffects  String?
   comparison   String?
   adherence    Int?
-  createdAt    DateTime   @default(now())
+  createdAt    DateTime @default(now())
 
   @@index([userId, createdAt])
 }
 
 model SubjectPermission {
-  id             String    @id @default(cuid())
-  actorUserId    String
-  targetUserId   String
-  user           User      @relation(fields: [actorUserId], references: [id], onDelete: Cascade)
-  permissionKey  String
-  scope          String    @default("FULL")
-  source         String
-  caregiverId    String?
+  id              String    @id @default(cuid())
+  actorUserId     String
+  targetUserId    String
+  user            User      @relation(fields: [actorUserId], references: [id], onDelete: Cascade)
+  permissionKey   String
+  scope           String    @default("FULL")
+  source          String
+  caregiverId     String?
   doctorPatientId String?
-  expiresAt      DateTime?
-  revokedAt      DateTime?
-  createdAt      DateTime  @default(now())
+  expiresAt       DateTime?
+  revokedAt       DateTime?
+  createdAt       DateTime  @default(now())
 
   @@unique([actorUserId, targetUserId, permissionKey, source])
   @@index([targetUserId, permissionKey])
@@ -514,8 +527,8 @@ model CheckInQuestion {
   code        String            @unique
   text        String            @default("")
   question    String            @default("")
-  type        String            // scale, yesno, choice, text
-  options     String?           // JSON
+  type        String // scale, yesno, choice, text
+  options     String? // JSON
   triggerRule String?
   sortOrder   Int               @default(0)
   active      Boolean           @default(true)
@@ -524,17 +537,17 @@ model CheckInQuestion {
 }
 
 model CheckInResponse {
-  id         String           @id @default(cuid())
+  id         String          @id @default(cuid())
   userId     String
-  user       User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  user       User            @relation(fields: [userId], references: [id], onDelete: Cascade)
   checkInId  String?
-  checkIn    DailyCheckIn?    @relation(fields: [checkInId], references: [id], onDelete: Cascade)
+  checkIn    DailyCheckIn?   @relation(fields: [checkInId], references: [id], onDelete: Cascade)
   questionId String
-  question   CheckInQuestion  @relation(fields: [questionId], references: [id])
-  value      String           @default("")
+  question   CheckInQuestion @relation(fields: [questionId], references: [id])
+  value      String          @default("")
   answer     String?
-  flag       String           @default("NORMAL")
-  answeredAt DateTime         @default(now())
+  flag       String          @default("NORMAL")
+  answeredAt DateTime        @default(now())
 
   @@index([userId, answeredAt])
 }
@@ -560,7 +573,7 @@ model SideEffect {
   medicationId String?
   medication   Medication? @relation(fields: [medicationId], references: [id])
   name         String
-  severity     String      // mild, moderate, severe
+  severity     String // mild, moderate, severe
   frequency    String?
   onset        DateTime?
   startedAt    DateTime?
@@ -572,7 +585,7 @@ model SideEffect {
   notes        String?
   createdAt    DateTime    @default(now())
 
-  adrReports   ADRReport[]
+  adrReports ADRReport[]
 
   @@index([userId, createdAt])
 }
@@ -599,7 +612,7 @@ model Condition {
   id          String    @id @default(cuid())
   userId      String
   user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
-  type        String    // diabetes, hypertension, cvd, kidney, respiratory, other
+  type        String // diabetes, hypertension, cvd, kidney, respiratory, other
   diagnosedAt DateTime?
   notes       String?
   createdAt   DateTime  @default(now())
@@ -611,7 +624,7 @@ model VitalReading {
   id         String    @id @default(cuid())
   userId     String
   user       User      @relation(fields: [userId], references: [id], onDelete: Cascade)
-  type       String    // BP | GLUCOSE | WEIGHT | HEART_RATE | SPO2
+  type       String // BP | GLUCOSE | WEIGHT | HEART_RATE | SPO2
   value      Float?
   unit       String    @default("")
   systolic   Int?
@@ -619,32 +632,32 @@ model VitalReading {
   takenAt    DateTime  @default(now())
   measuredAt DateTime? @default(now())
   source     String    @default("MANUAL")
-  context    String?   // fasting, post_meal, resting
+  context    String? // fasting, post_meal, resting
 
   @@index([userId, type, takenAt])
 }
 
 // ============ EMERGENCY MEDICAL CARD ============
 model EmergencyMedicalCard {
-  id                 String               @id @default(cuid())
-  userId             String               @unique
-  user               User                 @relation(fields: [userId], references: [id], onDelete: Cascade)
-  slug               String               @unique
+  id                 String    @id @default(cuid())
+  userId             String    @unique
+  user               User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  slug               String    @unique
   fields             String?
   bloodGroup         String?
-  allergies          String?              // JSON
-  currentMedications String?              // JSON
-  conditions         String?              // JSON
+  allergies          String? // JSON
+  currentMedications String? // JSON
+  conditions         String? // JSON
   importantInfo      String?
-  active             Boolean              @default(true)
-  revoked            Boolean              @default(false)
+  active             Boolean   @default(true)
+  revoked            Boolean   @default(false)
   expiresAt          DateTime?
-  viewCount          Int                  @default(0)
-  createdAt          DateTime             @default(now())
-  updatedAt          DateTime             @updatedAt
+  viewCount          Int       @default(0)
+  createdAt          DateTime  @default(now())
+  updatedAt          DateTime  @updatedAt
 
-  contacts           EmergencyContact[]
-  accessLogs         EmergencyAccessLog[]
+  contacts   EmergencyContact[]
+  accessLogs EmergencyAccessLog[]
 }
 
 model EmergencyContact {
@@ -686,7 +699,7 @@ model Notification {
   type      String
   title     String
   body      String
-  data      String?   // JSON
+  data      String? // JSON
   severity  String    @default("INFO") // INFO | WARNING | CRITICAL
   read      Boolean   @default(false)
   readAt    DateTime?
@@ -706,7 +719,7 @@ model AuditLog {
   permission   String?
   ip           String?
   userAgent    String?
-  metadata     String?  // JSON
+  metadata     String? // JSON
   createdAt    DateTime @default(now())
 
   @@index([action, createdAt])
@@ -715,18 +728,18 @@ model AuditLog {
 
 // ============ GOALS & TRACKING ============
 model HealthGoal {
-  id        String               @id @default(cuid())
+  id        String    @id @default(cuid())
   userId    String
-  user      User                 @relation(fields: [userId], references: [id], onDelete: Cascade)
-  type      String               // steps, water, sleep, weight, adherence
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  type      String // steps, water, sleep, weight, adherence
   target    Float
   unit      String
-  period    String               @default("DAILY")
-  status    String               @default("ACTIVE")
-  startDate DateTime             @default(now())
+  period    String    @default("DAILY")
+  status    String    @default("ACTIVE")
+  startDate DateTime  @default(now())
   endDate   DateTime?
 
-  progress  HealthGoalProgress[]
+  progress HealthGoalProgress[]
 
   @@index([userId, status])
 }
@@ -809,24 +822,24 @@ model UserBadge {
 
 // ============ FAMILY & CAREGIVERS ============
 model Family {
-  id        String         @id @default(cuid())
+  id        String   @id @default(cuid())
   name      String
   ownerId   String
-  owner     User           @relation("FamilyOwner", fields: [ownerId], references: [id], onDelete: Cascade)
-  createdAt DateTime       @default(now())
+  owner     User     @relation("FamilyOwner", fields: [ownerId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
 
-  members   FamilyMember[]
+  members FamilyMember[]
 }
 
 model FamilyMember {
-  id        String   @id @default(cuid())
-  familyId  String
-  family    Family   @relation(fields: [familyId], references: [id], onDelete: Cascade)
-  userId    String
-  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
-  role      String   // self, parent, child, spouse, dependent
-  status    String   @default("ACTIVE")
-  joinedAt  DateTime @default(now())
+  id       String   @id @default(cuid())
+  familyId String
+  family   Family   @relation(fields: [familyId], references: [id], onDelete: Cascade)
+  userId   String
+  user     User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  role     String // self, parent, child, spouse, dependent
+  status   String   @default("ACTIVE")
+  joinedAt DateTime @default(now())
 
   @@unique([familyId, userId])
 }
@@ -922,7 +935,7 @@ model HealthDataSource {
   id          String    @id @default(cuid())
   userId      String
   user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
-  provider    String    // google_health_connect, apple_health
+  provider    String // google_health_connect, apple_health
   status      String    @default("CONNECTED")
   lastSyncAt  DateTime?
   connectedAt DateTime  @default(now())
@@ -934,7 +947,7 @@ model HealthMetric {
   id        String    @id @default(cuid())
   userId    String
   user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
-  type      String    // steps, sleep, hr, spo2, glucose, bp, ...
+  type      String // steps, sleep, hr, spo2, glucose, bp, ...
   value     Float
   unit      String
   startTime DateTime
@@ -968,7 +981,7 @@ model AIConversation {
   userId    String
   user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
   title     String?
-  messages  String   // JSON
+  messages  String // JSON
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
@@ -990,187 +1003,492 @@ model DataExportRequest {
 
 // ============ REMOTE PATIENT MONITORING (RPM) ============
 model RpmEnrollment {
-  id              String      @id @default(cuid())
-  patientId       String
-  patient         User        @relation("PatientRpm", fields: [patientId], references: [id], onDelete: Cascade)
-  doctorId        String
-  doctor          User        @relation("DoctorRpm", fields: [doctorId], references: [id], onDelete: Cascade)
-  status          String      @default("ACTIVE") // ACTIVE, PAUSED, DISCHARGED
-  minSystolic     Int?        @default(90)
-  maxSystolic     Int?        @default(140)
-  minDiastolic    Int?        @default(60)
-  maxDiastolic    Int?        @default(90)
-  minGlucose      Int?        @default(70)
-  maxGlucose      Int?        @default(180)
-  minSpo2         Int?        @default(94)
-  notes           String?
-  enrolledAt      DateTime    @default(now())
+  id           String   @id @default(cuid())
+  patientId    String
+  patient      User     @relation("PatientRpm", fields: [patientId], references: [id], onDelete: Cascade)
+  doctorId     String
+  doctor       User     @relation("DoctorRpm", fields: [doctorId], references: [id], onDelete: Cascade)
+  status       String   @default("ACTIVE") // ACTIVE, PAUSED, DISCHARGED
+  minSystolic  Int?     @default(90)
+  maxSystolic  Int?     @default(140)
+  minDiastolic Int?     @default(60)
+  maxDiastolic Int?     @default(90)
+  minGlucose   Int?     @default(70)
+  maxGlucose   Int?     @default(180)
+  minSpo2      Int?     @default(94)
+  notes        String?
+  enrolledAt   DateTime @default(now())
 
-  alerts          RpmAlert[]
-  auditLogs       RpmAuditLog[]
+  alerts    RpmAlert[]
+  auditLogs RpmAuditLog[]
 
   @@index([doctorId, status])
   @@index([patientId])
 }
 
 model RpmAlert {
-  id              String         @id @default(cuid())
-  enrollmentId    String
-  enrollment      RpmEnrollment  @relation(fields: [enrollmentId], references: [id], onDelete: Cascade)
-  userId          String
-  user            User           @relation(fields: [userId], references: [id], onDelete: Cascade)
-  vitalType       String         // BP, GLUCOSE, SPO2, HEART_RATE
-  value           String
-  severity        String         // WARNING, CRITICAL
-  acknowledged    Boolean        @default(false)
-  acknowledgedAt  DateTime?
-  doctorNotes     String?
-  createdAt       DateTime       @default(now())
+  id             String        @id @default(cuid())
+  enrollmentId   String
+  enrollment     RpmEnrollment @relation(fields: [enrollmentId], references: [id], onDelete: Cascade)
+  userId         String
+  user           User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  vitalType      String // BP, GLUCOSE, SPO2, HEART_RATE
+  value          String
+  severity       String // WARNING, CRITICAL
+  acknowledged   Boolean       @default(false)
+  acknowledgedAt DateTime?
+  doctorNotes    String?
+  createdAt      DateTime      @default(now())
 
   @@index([enrollmentId, acknowledged])
 }
 
 model RpmAuditLog {
-  id              String         @id @default(cuid())
+  id              String        @id @default(cuid())
   enrollmentId    String
-  enrollment      RpmEnrollment  @relation(fields: [enrollmentId], references: [id], onDelete: Cascade)
+  enrollment      RpmEnrollment @relation(fields: [enrollmentId], references: [id], onDelete: Cascade)
   doctorUserId    String
-  durationSeconds Int            @default(60)
-  activityType    String         // TELEMETRY_REVIEW, MED_TITRATION, CONSULTATION
+  durationSeconds Int           @default(60)
+  activityType    String // TELEMETRY_REVIEW, MED_TITRATION, CONSULTATION
   notes           String?
-  loggedAt        DateTime       @default(now())
+  loggedAt        DateTime      @default(now())
 
   @@index([enrollmentId])
 }
 
 // ============ CORPORATE WELLNESS ============
 model Organization {
-  id              String               @id @default(cuid())
-  name            String
-  code            String               @unique
-  domain          String?
-  plan            String               @default("ENTERPRISE")
-  active          Boolean              @default(true)
-  createdAt       DateTime             @default(now())
+  id        String   @id @default(cuid())
+  name      String
+  code      String   @unique
+  domain    String?
+  plan      String   @default("ENTERPRISE")
+  active    Boolean  @default(true)
+  createdAt DateTime @default(now())
 
-  members         OrgMember[]
-  challenges      WellnessChallenge[]
+  members    OrgMember[]
+  challenges WellnessChallenge[]
 }
 
 model OrgMember {
-  id              String               @id @default(cuid())
-  orgId           String
-  organization    Organization         @relation(fields: [orgId], references: [id], onDelete: Cascade)
-  userId          String
-  user            User                 @relation(fields: [userId], references: [id], onDelete: Cascade)
-  department      String?
-  anonymizedId    String
-  shareAggregate  Boolean              @default(true)
-  joinedAt        DateTime             @default(now())
+  id             String       @id @default(cuid())
+  orgId          String
+  organization   Organization @relation(fields: [orgId], references: [id], onDelete: Cascade)
+  userId         String
+  user           User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  department     String?
+  anonymizedId   String
+  shareAggregate Boolean      @default(true)
+  joinedAt       DateTime     @default(now())
 
-  participations  ChallengeParticipant[]
+  participations ChallengeParticipant[]
 
   @@unique([orgId, userId])
   @@index([orgId])
 }
 
 model WellnessChallenge {
-  id              String               @id @default(cuid())
-  orgId           String
-  organization    Organization         @relation(fields: [orgId], references: [id], onDelete: Cascade)
-  title           String
-  description     String?
-  type            String               // STEPS, HYDRATION, ACTIVE_MINUTES
-  targetValue     Float
-  startDate       DateTime
-  endDate         DateTime
-  active          Boolean              @default(true)
+  id           String       @id @default(cuid())
+  orgId        String
+  organization Organization @relation(fields: [orgId], references: [id], onDelete: Cascade)
+  title        String
+  description  String?
+  type         String // STEPS, HYDRATION, ACTIVE_MINUTES
+  targetValue  Float
+  startDate    DateTime
+  endDate      DateTime
+  active       Boolean      @default(true)
 
-  participants    ChallengeParticipant[]
+  participants ChallengeParticipant[]
 
   @@index([orgId, active])
 }
 
 model ChallengeParticipant {
-  id              String               @id @default(cuid())
-  challengeId     String
-  challenge       WellnessChallenge    @relation(fields: [challengeId], references: [id], onDelete: Cascade)
-  memberId        String
-  member          OrgMember            @relation(fields: [memberId], references: [id], onDelete: Cascade)
-  currentValue    Float                @default(0)
-  rank            Int                  @default(1)
-  completed       Boolean              @default(false)
-  updatedAt       DateTime             @updatedAt
+  id           String            @id @default(cuid())
+  challengeId  String
+  challenge    WellnessChallenge @relation(fields: [challengeId], references: [id], onDelete: Cascade)
+  memberId     String
+  member       OrgMember         @relation(fields: [memberId], references: [id], onDelete: Cascade)
+  currentValue Float             @default(0)
+  rank         Int               @default(1)
+  completed    Boolean           @default(false)
+  updatedAt    DateTime          @updatedAt
 
   @@unique([challengeId, memberId])
 }
 
 // ============ LAB PARTNERSHIPS ============
 model LabTestCatalog {
-  id              String         @id @default(cuid())
-  code            String         @unique
+  id              String  @id @default(cuid())
+  code            String  @unique
   name            String
-  category        String         // DIABETIC_PROFILE, LIPID_PROFILE, CBC, THYROID, COMPLETE_CHECKUP
+  category        String // DIABETIC_PROFILE, LIPID_PROFILE, CBC, THYROID, COMPLETE_CHECKUP
   description     String?
-  sampleType      String         @default("BLOOD") // BLOOD, URINE
-  fastingRequired Boolean        @default(false)
+  sampleType      String  @default("BLOOD") // BLOOD, URINE
+  fastingRequired Boolean @default(false)
   partnerPriceInr Int
-  partnerLabs     String         // JSON array: ["Thyrocare", "SRL", "Dr Lal", "Apollo Diagnostics"]
-  active          Boolean        @default(true)
+  partnerLabs     String // JSON array: ["Thyrocare", "SRL", "Dr Lal", "Apollo Diagnostics"]
+  active          Boolean @default(true)
 
-  bookings        LabBooking[]
+  bookings LabBooking[]
 }
 
 model LabBooking {
-  id              String         @id @default(cuid())
-  userId          String
-  user            User           @relation(fields: [userId], references: [id], onDelete: Cascade)
-  testId          String
-  test            LabTestCatalog @relation(fields: [testId], references: [id])
-  partnerName     String         // Thyrocare | SRL | Apollo
-  scheduledDate   DateTime
-  timeSlot        String         // 07:00-09:00 AM, etc.
-  address         String
-  patientName     String
-  patientPhone    String
-  status          String         @default("BOOKED") // BOOKED, SAMPLE_COLLECTED, PROCESSING, COMPLETED, CANCELLED
-  reportFileId    String?
-  resultSummary   String?        // JSON summary of biomarkers
-  createdAt       DateTime       @default(now())
+  id            String         @id @default(cuid())
+  userId        String
+  user          User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  testId        String
+  test          LabTestCatalog @relation(fields: [testId], references: [id])
+  partnerName   String // Thyrocare | SRL | Apollo
+  scheduledDate DateTime
+  timeSlot      String // 07:00-09:00 AM, etc.
+  address       String
+  patientName   String
+  patientPhone  String
+  status        String         @default("BOOKED") // BOOKED, SAMPLE_COLLECTED, PROCESSING, COMPLETED, CANCELLED
+  reportFileId  String?
+  resultSummary String? // JSON summary of biomarkers
+  createdAt     DateTime       @default(now())
 
   @@index([userId, status])
 }
 
 // ============ PHARMACY FULFILLMENT ============
 model PharmacyOrder {
-  id              String         @id @default(cuid())
+  id              String   @id @default(cuid())
   userId          String
-  user            User           @relation(fields: [userId], references: [id], onDelete: Cascade)
-  partnerName     String         // Tata 1mg, Apollo Pharmacy, Netmeds
+  user            User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  partnerName     String // Tata 1mg, Apollo Pharmacy, Netmeds
   prescriptionId  String?
-  items           String         // JSON array of { name, qty, dose }
+  items           String // JSON array of { name, qty, dose }
   deliveryAddress String
-  totalAmountInr  Int            @default(0)
-  status          String         @default("ORDER_PLACED") // ORDER_PLACED, DISPATCHED, OUT_FOR_DELIVERY, DELIVERED
+  totalAmountInr  Int      @default(0)
+  status          String   @default("ORDER_PLACED") // ORDER_PLACED, DISPATCHED, OUT_FOR_DELIVERY, DELIVERED
   trackingNumber  String?
-  createdAt       DateTime       @default(now())
+  createdAt       DateTime @default(now())
 
   @@index([userId, status])
 }
 
 // ============ DISEASE RISK ASSESSMENTS ============
 model DiseaseRiskAssessment {
-  id              String         @id @default(cuid())
+  id              String   @id @default(cuid())
   userId          String
-  user            User           @relation(fields: [userId], references: [id], onDelete: Cascade)
-  type            String         // IDRS, FRAMINGHAM_CVD, METABOLIC
+  user            User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  type            String // IDRS, FRAMINGHAM_CVD, METABOLIC
   score           Float
-  category        String         // LOW, MODERATE, HIGH
+  category        String // LOW, MODERATE, HIGH
   riskPercent     Float?
-  factors         String         // JSON array or object of clinical inputs
-  recommendations String         // JSON list of non-prescriptive lifestyle targets
-  assessedAt      DateTime       @default(now())
+  factors         String // JSON array or object of clinical inputs
+  recommendations String // JSON list of non-prescriptive lifestyle targets
+  assessedAt      DateTime @default(now())
 
   @@index([userId, type])
 }
 
+// ============ FITNESS AI MODELS ============
+
+model FitnessProfile {
+  id               String   @id @default(cuid())
+  userId           String   @unique
+  user             User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  primaryGoal      String // Fat Loss, Muscle Gain, Endurance, General Fitness
+  secondaryGoal    String?
+  fitnessLevel     String // Beginner, Intermediate, Advanced, Athlete
+  availableDays    Int      @default(3)
+  availableMinutes Int      @default(30)
+  equipment        String // JSON array of available equipment
+  preferredTypes   String // JSON array
+  dislikedTypes    String // JSON array
+  limitations      String? // JSON array
+  updatedAt        DateTime @updatedAt
+}
+
+model Exercise {
+  id              String  @id @default(cuid())
+  name            String  @unique
+  category        String // Strength, Cardio, Mobility
+  equipment       String // None, Dumbbell, Barbell, Machine
+  muscleGroups    String // JSON array
+  movementPattern String // Push, Pull, Squat, Hinge, Core
+  difficulty      String // Beginner, Intermediate, Advanced
+  instructions    String // JSON array
+  active          Boolean @default(true)
+
+  sets          WorkoutSet[]
+  alternatives  ExerciseAlternative[] @relation("ExerciseBase")
+  asAlternative ExerciseAlternative[] @relation("ExerciseAlt")
+}
+
+model ExerciseAlternative {
+  id            String   @id @default(cuid())
+  exerciseId    String
+  exercise      Exercise @relation("ExerciseBase", fields: [exerciseId], references: [id], onDelete: Cascade)
+  alternativeId String
+  alternative   Exercise @relation("ExerciseAlt", fields: [alternativeId], references: [id], onDelete: Cascade)
+  matchScore    Float // 0 to 1
+
+  @@unique([exerciseId, alternativeId])
+}
+
+model WorkoutPlan {
+  id              String   @id @default(cuid())
+  userId          String
+  user            User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  title           String
+  objective       String
+  durationMinutes Int
+  intensity       String // LOW, MODERATE, HIGH
+  exercises       String // JSON detailed plan including warmup/cooldown/main
+  status          String   @default("PLANNED") // PLANNED, COMPLETED, SKIPPED, ADAPTED
+  date            DateTime
+  createdAt       DateTime @default(now())
+
+  sessions WorkoutSession[]
+
+  @@index([userId, date])
+}
+
+model WorkoutSession {
+  id              String       @id @default(cuid())
+  userId          String
+  user            User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  planId          String?
+  plan            WorkoutPlan? @relation(fields: [planId], references: [id], onDelete: SetNull)
+  title           String
+  startTime       DateTime
+  endTime         DateTime?
+  durationMinutes Int?
+  rpe             Int? // Rate of perceived exertion 1-10
+  trainingLoad    Int? // Calculated 0-100
+  notes           String?
+  energyLevel     String?
+  painReported    Boolean      @default(false)
+
+  sets WorkoutSet[]
+
+  @@index([userId, startTime])
+}
+
+model WorkoutSet {
+  id              String         @id @default(cuid())
+  sessionId       String
+  session         WorkoutSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  exerciseId      String
+  exercise        Exercise       @relation(fields: [exerciseId], references: [id], onDelete: Cascade)
+  setNumber       Int
+  reps            Int?
+  weightKg        Float?
+  durationSeconds Int?
+  distanceMeters  Float?
+  rpe             Int?
+  completed       Boolean        @default(true)
+
+  @@index([sessionId])
+}
+
+model TrainingReadiness {
+  id             String   @id @default(cuid())
+  userId         String
+  user           User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  date           DateTime @default(now())
+  readinessScore Int // 0-100
+  recoveryScore  Int // 0-100
+  sleepScore     Int? // 0-100
+  recentStrain   Int // 0-100
+  hrv            Float?
+  restingHr      Int?
+  context        String? // JSON explanatory text
+
+  @@index([userId, date])
+}
+
+// ============ NUTRITION & CROSS-DOMAIN MASTER MODELS ============
+
+model NutritionProfile {
+  id             String   @id @default(cuid())
+  userId         String   @unique
+  user           User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  goal           String // Weight Loss, Muscle Gain, Maintenance, General Health
+  dietaryPattern String // Vegetarian, Non-Vegetarian, Vegan, Eggetarian, Pescatarian
+  allergies      String // JSON array: ["Milk", "Peanut", "Gluten"]
+  cuisines       String // JSON array: ["Indian", "North Indian", "South Indian"]
+  budget         String   @default("Medium") // Low, Medium, High
+  cookingTime    String   @default("15-30 min") // <15 min, 15-30 min, 30-60 min
+  mealsPerDay    Int      @default(4)
+  pantryStaples  String? // JSON array
+  updatedAt      DateTime @updatedAt
+}
+
+model NutritionTarget {
+  id            String   @id @default(cuid())
+  userId        String   @unique
+  user          User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  bmr           Int
+  tdee          Int
+  dailyCalories Int
+  proteinGrams  Int
+  carbsGrams    Int
+  fatGrams      Int
+  fiberGrams    Int      @default(30)
+  waterMl       Int      @default(2500)
+  sodiumMg      Int      @default(2000)
+  calciumMg     Int      @default(1000)
+  ironMg        Int      @default(18)
+  vitaminCMg    Int      @default(90)
+  vitaminDMcg   Int      @default(15)
+  vitaminB12Mcg Float    @default(2.4)
+  updatedAt     DateTime @updatedAt
+}
+
+model WaterLog {
+  id       String   @id @default(cuid())
+  userId   String
+  user     User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  amountMl Int
+  loggedAt DateTime @default(now())
+
+  @@index([userId, loggedAt])
+}
+
+model WeightLog {
+  id       String   @id @default(cuid())
+  userId   String
+  user     User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  weightKg Float
+  waistCm  Float?
+  chestCm  Float?
+  armsCm   Float?
+  hipsCm   Float?
+  thighsCm Float?
+  notes    String?
+  loggedAt DateTime @default(now())
+
+  @@index([userId, loggedAt])
+}
+
+model MasterMealPlan {
+  id             String        @id @default(cuid())
+  userId         String
+  user           User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  title          String
+  targetCalories Int
+  targetProtein  Int
+  active         Boolean       @default(true)
+  createdAt      DateTime      @default(now())
+  days           MealPlanDay[]
+
+  @@index([userId, active])
+}
+
+model MealPlanDay {
+  id            String         @id @default(cuid())
+  mealPlanId    String
+  mealPlan      MasterMealPlan @relation(fields: [mealPlanId], references: [id], onDelete: Cascade)
+  dayOfWeek     Int // 1 = Monday, 7 = Sunday
+  dayName       String // "Monday"
+  breakfastJson String // JSON meal object
+  lunchJson     String // JSON meal object
+  snackJson     String // JSON meal object
+  dinnerJson    String // JSON meal object
+  totalCalories Int
+  totalProtein  Int
+
+  @@index([mealPlanId, dayOfWeek])
+}
+
+model Recipe {
+  id               String  @id @default(cuid())
+  title            String  @unique
+  cuisine          String // "North Indian", "South Indian", "Pan-Indian", "Global"
+  category         String // "Breakfast", "Lunch", "Dinner", "Snack", "High Protein"
+  prepTimeMin      Int
+  cookTimeMin      Int
+  servings         Int     @default(2)
+  ingredientsJson  String // JSON array of ingredients & quantities
+  instructionsJson String // JSON array of step-by-step cooking steps
+  calories         Int
+  protein          Float
+  carbs            Float
+  fat              Float
+  fiber            Float
+  dietaryTags      String // JSON array: ["Vegetarian", "High-Protein", "Quick"]
+  isVegetarian     Boolean @default(true)
+  isVegan          Boolean @default(false)
+  imageEmoji       String  @default("🍲")
+}
+
+model MasterGroceryList {
+  id        String              @id @default(cuid())
+  userId    String
+  user      User                @relation(fields: [userId], references: [id], onDelete: Cascade)
+  title     String
+  weekStart DateTime            @default(now())
+  items     MasterGroceryItem[]
+
+  @@index([userId])
+}
+
+model MasterGroceryItem {
+  id            String            @id @default(cuid())
+  groceryListId String
+  groceryList   MasterGroceryList @relation(fields: [groceryListId], references: [id], onDelete: Cascade)
+  name          String
+  category      String // Vegetables, Dairy, Grains, Protein, Spices, Pantry
+  quantity      String
+  checked       Boolean           @default(false)
+  inPantry      Boolean           @default(false)
+
+  @@index([groceryListId])
+}
+
+model WorkoutFeedback {
+  id            String   @id @default(cuid())
+  userId        String
+  user          User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  workoutPlanId String?
+  exerciseName  String?
+  rating        String // "TOO_EASY", "GOOD", "HARD", "TOO_HARD", "COULD_NOT_COMPLETE"
+  rpe           Int // 1-10
+  feedbackNote  String?
+  loggedAt      DateTime @default(now())
+
+  @@index([userId, loggedAt])
+}
+
+// ============ MULTI-PLATFORM DEVICE & SYNC ENGINE ============
+
+model Device {
+  id           String   @id @default(cuid())
+  userId       String
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  platform     String   // "WEB" | "ANDROID" | "IOS"
+  deviceName   String   // e.g. "iPhone 15 Pro", "Pixel 8", "Chrome / macOS"
+  deviceModel  String?
+  osVersion    String?
+  appVersion   String?
+  pushToken    String?
+  lastActiveAt DateTime @default(now())
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@index([userId, platform])
+}
+
+model SyncEvent {
+  id           String   @id @default(cuid())
+  userId       String
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  entityType   String   // "WORKOUT_SESSION" | "FOOD_LOG" | "WATER_LOG" | "WEIGHT_LOG" | "PROFILE"
+  entityId     String
+  action       String   // "CREATE" | "UPDATE" | "DELETE"
+  payloadJson  String   // JSON delta payload
+  sourceDevice String   // "WEB" | "ANDROID" | "IOS"
+  clientTime   DateTime
+  serverTime   DateTime @default(now())
+  version      Int      @default(1)
+
+  @@index([userId, serverTime])
+  @@index([userId, entityType])
+}

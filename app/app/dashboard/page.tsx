@@ -44,13 +44,18 @@ export default async function DashboardPage() {
     }),
   ]);
 
+  const formattedBp =
+    latestBp && latestBp.systolic != null && latestBp.diastolic != null
+      ? { systolic: latestBp.systolic, diastolic: latestBp.diastolic, takenAt: latestBp.takenAt }
+      : null;
+
   return (
     <AppleHealthDashboard
       user={user}
       todaySummary={todaySummary}
       healthScoreData={healthScoreData}
       pendingDoses={pendingDoses}
-      latestBp={latestBp}
+      latestBp={formattedBp}
       connectedDevicesCount={connectedDevicesCount}
       allFeatures={allFeatures}
     />

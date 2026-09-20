@@ -354,4 +354,181 @@ body {
   cursor: grab;
 }
 
+/* ============================================================
+   LIFEIFY FITNESS & NUTRITION DESIGN SYSTEM
+   Premium dark-glass aesthetic for workout + health modules
+   ============================================================ */
+
+:root {
+  /* Fitness accent palette */
+  --life-cyan: #38bdf8;
+  --life-cyan-glow: rgba(56, 189, 248, 0.35);
+  --life-purple: #a855f7;
+  --life-purple-glow: rgba(168, 85, 247, 0.35);
+  --life-emerald: #34d399;
+  --life-emerald-glow: rgba(52, 211, 153, 0.35);
+  --life-amber: #fbbf24;
+  --life-rose: #fb7185;
+  --life-rose-glow: rgba(251, 113, 133, 0.3);
+
+  /* Glass surfaces */
+  --glass-bg: rgba(15, 23, 42, 0.75);
+  --glass-bg-light: rgba(30, 41, 59, 0.6);
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --glass-border-bright: rgba(255, 255, 255, 0.16);
+
+  /* Fitness dark backgrounds */
+  --fit-bg-base: #020817;
+  --fit-bg-card: #0f172a;
+  --fit-bg-elevated: #1e293b;
+  --fit-bg-input: #1e293b;
+}
+
+/* ── Glass card utilities ── */
+.glass-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid var(--glass-border);
+  border-radius: 1.25rem;
+}
+
+.glass-card-bright {
+  background: var(--glass-bg-light);
+  backdrop-filter: blur(24px) saturate(200%);
+  -webkit-backdrop-filter: blur(24px) saturate(200%);
+  border: 1px solid var(--glass-border-bright);
+  border-radius: 1.25rem;
+}
+
+.neon-border-cyan {
+  border: 1px solid rgba(56, 189, 248, 0.4);
+  box-shadow: 0 0 12px rgba(56, 189, 248, 0.15), inset 0 1px 0 rgba(56, 189, 248, 0.08);
+}
+.neon-border-purple {
+  border: 1px solid rgba(168, 85, 247, 0.4);
+  box-shadow: 0 0 12px rgba(168, 85, 247, 0.15), inset 0 1px 0 rgba(168, 85, 247, 0.08);
+}
+.neon-border-emerald {
+  border: 1px solid rgba(52, 211, 153, 0.4);
+  box-shadow: 0 0 12px rgba(52, 211, 153, 0.15), inset 0 1px 0 rgba(52, 211, 153, 0.08);
+}
+
+/* ── Neon text glow ── */
+.glow-cyan { text-shadow: 0 0 16px var(--life-cyan-glow); color: var(--life-cyan); }
+.glow-purple { text-shadow: 0 0 16px var(--life-purple-glow); color: var(--life-purple); }
+.glow-emerald { text-shadow: 0 0 16px var(--life-emerald-glow); color: var(--life-emerald); }
+
+/* ── Fitness-specific keyframes ── */
+@keyframes pulse-glow-cyan {
+  0%, 100% { box-shadow: 0 0 8px var(--life-cyan-glow), 0 0 20px transparent; }
+  50% { box-shadow: 0 0 16px var(--life-cyan-glow), 0 0 40px var(--life-cyan-glow); }
+}
+@keyframes pulse-glow-purple {
+  0%, 100% { box-shadow: 0 0 8px var(--life-purple-glow), 0 0 20px transparent; }
+  50% { box-shadow: 0 0 16px var(--life-purple-glow), 0 0 40px var(--life-purple-glow); }
+}
+@keyframes pulse-glow-emerald {
+  0%, 100% { box-shadow: 0 0 6px var(--life-emerald-glow); }
+  50% { box-shadow: 0 0 20px var(--life-emerald-glow), 0 0 40px var(--life-emerald-glow); }
+}
+
+@keyframes slide-up-spring {
+  0% { opacity: 0; transform: translateY(24px) scale(0.97); }
+  60% { opacity: 1; transform: translateY(-4px) scale(1.01); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes slide-in-right {
+  from { opacity: 0; transform: translateX(32px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes breathe {
+  0%, 100% { transform: scale(1); opacity: 0.85; }
+  50% { transform: scale(1.08); opacity: 1; }
+}
+
+@keyframes muscle-flex {
+  0%, 100% { opacity: 0.7; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.04); }
+}
+
+@keyframes countdown-pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.12); }
+  100% { transform: scale(1); }
+}
+
+@keyframes tab-slide {
+  from { transform: scaleX(0); opacity: 0; }
+  to { transform: scaleX(1); opacity: 1; }
+}
+
+@keyframes fade-blur-in {
+  from { opacity: 0; filter: blur(8px); }
+  to { opacity: 1; filter: blur(0); }
+}
+
+@keyframes gradient-shift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* ── Animation utility classes ── */
+.animate-pulse-glow-cyan { animation: pulse-glow-cyan 2s ease-in-out infinite; }
+.animate-pulse-glow-purple { animation: pulse-glow-purple 2s ease-in-out infinite; }
+.animate-pulse-glow-emerald { animation: pulse-glow-emerald 2.4s ease-in-out infinite; }
+.animate-slide-up-spring { animation: slide-up-spring 400ms cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+.animate-slide-in-right { animation: slide-in-right 300ms ease-out both; }
+.animate-breathe { animation: breathe 3s ease-in-out infinite; }
+.animate-muscle-flex { animation: muscle-flex 1.5s ease-in-out infinite; }
+.animate-countdown { animation: countdown-pulse 1s ease-in-out infinite; }
+.animate-fade-blur-in { animation: fade-blur-in 350ms ease-out both; }
+.animate-gradient { animation: gradient-shift 4s ease infinite; background-size: 200% 200%; }
+
+/* ── Set Progress Ring ── */
+.set-ring-track { fill: none; stroke: rgba(255,255,255,0.08); }
+.set-ring-fill { fill: none; stroke-linecap: round; transition: stroke-dashoffset 600ms cubic-bezier(0.4,0,0.2,1); }
+
+/* ── Rest Timer Overlay ── */
+.rest-overlay {
+  background: radial-gradient(ellipse at center, rgba(168, 85, 247, 0.18) 0%, rgba(2, 8, 23, 0.97) 70%);
+}
+
+/* ── Exercise Carousel ── */
+.exercise-carousel::-webkit-scrollbar { display: none; }
+.exercise-carousel { scrollbar-width: none; scroll-snap-type: x mandatory; }
+.exercise-card-snap { scroll-snap-align: center; }
+
+/* ── Macro Arc ── */
+.macro-arc-track { fill: none; stroke-linecap: round; }
+.macro-arc-fill { fill: none; stroke-linecap: round; transition: stroke-dashoffset 900ms cubic-bezier(0.4,0,0.2,1) 200ms; }
+
+/* ── LifeScore Ring ── */
+.lifescore-ring-fill { 
+  fill: none;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 6px var(--life-emerald-glow));
+  transition: stroke-dashoffset 1.2s cubic-bezier(0.4,0,0.2,1);
+}
+
+/* ── Typing indicator ── */
+@keyframes typing-dot {
+  0%, 80%, 100% { transform: scale(0.6); opacity: 0.4; }
+  40% { transform: scale(1); opacity: 1; }
+}
+.typing-dot { animation: typing-dot 1.2s ease-in-out infinite; }
+.typing-dot:nth-child(2) { animation-delay: 0.2s; }
+.typing-dot:nth-child(3) { animation-delay: 0.4s; }
+
+/* ── Gradient hero mesh background ── */
+.hero-mesh-bg {
+  background: 
+    radial-gradient(ellipse 80% 60% at 20% 40%, rgba(56, 189, 248, 0.12) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 50% at 80% 20%, rgba(168, 85, 247, 0.10) 0%, transparent 55%),
+    radial-gradient(ellipse 70% 70% at 50% 80%, rgba(52, 211, 153, 0.08) 0%, transparent 60%),
+    #020817;
+}
 

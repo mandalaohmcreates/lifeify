@@ -147,9 +147,9 @@ export async function POST(req: NextRequest) {
         await prisma.diseaseRiskAssessment.create({
           data: {
             userId: user.id,
-            diseaseType: "FUTURE_DISEASE_PROGNOSTIC",
+            type: "FUTURE_DISEASE_PROGNOSTIC",
             score: report.overallFutureRiskIndex,
-            riskCategory: report.overallRiskTier,
+            category: report.overallRiskTier,
             riskPercent: report.topFutureThreats[0]?.tenYearRiskPercent ?? 0,
             factors: JSON.stringify({
               bmi: report.bmi,

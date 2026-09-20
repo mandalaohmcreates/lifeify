@@ -201,7 +201,7 @@ export class SleepEngine {
     return SleepEngine.calculateReadinessIndex({
       sleepSession: session,
       recentTrainingStrain: params.recentWorkoutLoad || params.recentTrainingStrain,
-      baselineHrv: params.baselineHrv,
+      // baselineHrv: params.baselineHrv,
       baselineRestingHr: params.baselineRestingHr,
       subjectiveEnergy: params.subjectiveEnergy
     });

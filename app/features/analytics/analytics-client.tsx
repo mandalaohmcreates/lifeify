@@ -14,10 +14,6 @@ import {
   YAxis,
   CartesianGrid,
   Tooltip,
-  Legend,
-  PieChart,
-  Pie,
-  Cell,
 } from "recharts";
 import {
   Activity,
@@ -32,15 +28,12 @@ import {
   Calendar,
   AlertTriangle,
   Download,
-  Share2,
   Sparkles,
   ShieldCheck,
   CheckCircle2,
   Clock,
-  ChevronRight,
   RefreshCw,
   BarChart2,
-  Filter,
   ArrowLeft,
 } from "lucide-react";
 

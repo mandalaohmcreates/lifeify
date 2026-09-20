@@ -7,22 +7,24 @@ import {
   FeatureSpec,
   FeatureStats,
   FeatureStatus,
-  FeatureVersion,
 } from './types';
 
 let cachedIndex: FeatureIndexItem[] | null = null;
-let cachedSpecs: Map<number, FeatureSpec> = new Map();
+const cachedSpecs: Map<number, FeatureSpec> = new Map();
 
 function getSpecsDir(): string {
   const possiblePaths = [
+    path.join(process.cwd(), 'lifeify_feature_specs', 'v1'),
     path.join(process.cwd(), 'lifeify_feature_specs'),
+    path.join(process.cwd(), '..', 'lifeify_feature_specs', 'v1'),
     path.join(process.cwd(), '..', 'lifeify_feature_specs'),
+    'e:/project/lifeify/lifeify_feature_specs/v1',
     'e:/project/lifeify/lifeify_feature_specs',
   ];
   for (const p of possiblePaths) {
-    if (fs.existsSync(p)) return p;
+    if (fs.existsSync(path.join(p, '_feature_index.json'))) return p;
   }
-  return path.join(process.cwd(), 'lifeify_feature_specs');
+  return path.join(process.cwd(), 'lifeify_feature_specs', 'v1');
 }
 
 export function loadFeatureIndex(): FeatureIndexItem[] {
@@ -41,6 +43,7 @@ export function loadFeatureIndex(): FeatureIndexItem[] {
     return [];
   }
 }
+
 
 export function resolveFeatureMapping(item: FeatureIndexItem): FeatureMapping {
   const cat = item.category;

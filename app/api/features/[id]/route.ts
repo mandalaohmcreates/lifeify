@@ -9,7 +9,7 @@ export async function GET(
     const { id } = await params;
     const num = parseInt(id, 10);
 
-    let feature = !isNaN(num) ? getFeatureByNumber(num) : getFeatureBySlug(id);
+    const feature = !isNaN(num) ? getFeatureByNumber(num) : getFeatureBySlug(id);
 
     if (!feature) {
       return NextResponse.json(

@@ -1,7 +1,18 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import { Plus, Heart, Droplets, Activity } from "lucide-react";
+import { Plus, Heart, Droplets, Activity, TrendingUp } from "lucide-react";
+import {
+  LineChart,
+  Line,
+  XAxis,
+  YAxis,
+  Tooltip,
+  ResponsiveContainer,
+  CartesianGrid,
+} from "recharts";
+import { EmergencyReadingModal } from "@/components/emergency-reading-modal";
+import { EmergencyEvaluationResult } from "@/lib/rules/emergency-triage";
 
 interface Vital {
   id: string;
@@ -19,6 +30,10 @@ export function ConditionsClient() {
   const [loading, setLoading] = useState(true);
   const [showLogModal, setShowLogModal] = useState(false);
   const [submitting, setSubmitting] = useState(false);
+
+  // Emergency evaluation modal state
+  const [emergencyEval, setEmergencyEval] = useState<EmergencyEvaluationResult | null>(null);
+  const [showEmergencyModal, setShowEmergencyModal] = useState(false);
 
   // Form states
   const [vitalType, setVitalType] = useState<"BP" | "GLUCOSE" | "HEART_RATE" | "SPO2" | "WEIGHT">("BP");
@@ -72,6 +87,11 @@ export function ConditionsClient() {
         setDiastolic("");
         setValue("");
         loadVitals();
+
+        if (data.emergencyEvaluation?.hasEmergency || data.emergencyEvaluation?.hasUrgentWarning) {
+          setEmergencyEval(data.emergencyEvaluation);
+          setShowEmergencyModal(true);
+        }
       }
     } catch (err) {
       console.error(err);
@@ -79,6 +99,35 @@ export function ConditionsClient() {
       setSubmitting(false);
     }
   };
+
+  // Group vitals for chart display
+  const bpReadings = vitals
+    .filter((v) => v.type === "BP" && v.systolic != null && v.diastolic != null)
+    .slice()
+    .reverse()
+    .map((v) => ({
+      date: new Date(v.takenAt).toLocaleDateString("en-US", { month: "short", day: "numeric" }),
+      systolic: v.systolic,
+      diastolic: v.diastolic,
+    }));
+
+  const glucoseReadings = vitals
+    .filter((v) => v.type === "GLUCOSE" && v.value != null)
+    .slice()
+    .reverse()
+    .map((v) => ({
+      date: new Date(v.takenAt).toLocaleDateString("en-US", { month: "short", day: "numeric" }),
+      value: v.value,
+    }));
+
+  const spo2Readings = vitals
+    .filter((v) => v.type === "SPO2" && v.value != null)
+    .slice()
+    .reverse()
+    .map((v) => ({
+      date: new Date(v.takenAt).toLocaleDateString("en-US", { month: "short", day: "numeric" }),
+      value: v.value,
+    }));
 
   return (
     <div className="max-w-5xl mx-auto space-y-6 pb-12 animate-fadeIn">
@@ -108,6 +157,56 @@ export function ConditionsClient() {
         <span>
           <strong>Clinical Disclaimer:</strong> Vital readings are stored for trend tracking and physician review. If you experience severe hypertension (&gt;180/120), symptomatic hypoglycemia (&lt;70 mg/dL), or shortness of breath, consult emergency medical services immediately.
         </span>
+      </div>
+
+      {/* Trend Charts Section */}
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        {bpReadings.length >= 2 && (
+          <div className="rounded-2xl border border-line bg-surface p-5 shadow-sm space-y-3">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-2">
+                <Heart className="w-4 h-4 text-crisis" />
+                <h3 className="font-bold text-sm text-ink">Blood Pressure Trend</h3>
+              </div>
+              <span className="text-xs font-semibold text-ink-muted">mmHg</span>
+            </div>
+            <div className="h-44 w-full">
+              <ResponsiveContainer width="100%" height="100%">
+                <LineChart data={bpReadings}>
+                  <CartesianGrid strokeDasharray="3 3" opacity={0.15} />
+                  <XAxis dataKey="date" tick={{ fontSize: 10 }} />
+                  <YAxis domain={["dataMin - 10", "dataMax + 10"]} tick={{ fontSize: 10 }} />
+                  <Tooltip />
+                  <Line type="monotone" dataKey="systolic" stroke="#E63946" strokeWidth={2} name="Systolic" dot={{ r: 3 }} />
+                  <Line type="monotone" dataKey="diastolic" stroke="#55B9A6" strokeWidth={2} name="Diastolic" dot={{ r: 3 }} />
+                </LineChart>
+              </ResponsiveContainer>
+            </div>
+          </div>
+        )}
+
+        {glucoseReadings.length >= 2 && (
+          <div className="rounded-2xl border border-line bg-surface p-5 shadow-sm space-y-3">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-2">
+                <Droplets className="w-4 h-4 text-accent" />
+                <h3 className="font-bold text-sm text-ink">Blood Glucose Trend</h3>
+              </div>
+              <span className="text-xs font-semibold text-ink-muted">mg/dL</span>
+            </div>
+            <div className="h-44 w-full">
+              <ResponsiveContainer width="100%" height="100%">
+                <LineChart data={glucoseReadings}>
+                  <CartesianGrid strokeDasharray="3 3" opacity={0.15} />
+                  <XAxis dataKey="date" tick={{ fontSize: 10 }} />
+                  <YAxis domain={["dataMin - 10", "dataMax + 10"]} tick={{ fontSize: 10 }} />
+                  <Tooltip />
+                  <Line type="monotone" dataKey="value" stroke="#F4A259" strokeWidth={2} name="Glucose" dot={{ r: 3 }} />
+                </LineChart>
+              </ResponsiveContainer>
+            </div>
+          </div>
+        )}
       </div>
 
       {/* Recent Readings List */}
@@ -155,6 +254,13 @@ export function ConditionsClient() {
           </div>
         )}
       </div>
+
+      {/* Emergency Reading Alert Modal */}
+      <EmergencyReadingModal
+        evaluation={emergencyEval}
+        isOpen={showEmergencyModal}
+        onAcknowledge={() => setShowEmergencyModal(false)}
+      />
 
       {/* Log Vital Modal */}
       {showLogModal && (

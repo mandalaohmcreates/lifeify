@@ -3,7 +3,6 @@
 import React, { useState } from "react";
 import { cn } from "@/lib/utils";
 import { Card } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
 
 export interface DataPoint {
   label: string; // e.g. "Mon", "Jan 12", "Wk 4"

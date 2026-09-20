@@ -1,0 +1,501 @@
+symptomA,symptomB,coOccurrenceCount
+Cough,Fever,2396
+Dizziness,Shortness Of Breath,2151
+Sharp Chest Pain,Shortness Of Breath,2144
+Shortness Of Breath,Weakness,2139
+Sharp Abdominal Pain,Shortness Of Breath,2055
+Sharp Abdominal Pain,Vomiting,2032
+Nausea,Vomiting,2010
+Dizziness,Weakness,1990
+Cough,Shortness Of Breath,1980
+Dizziness,Nausea,1957
+Nausea,Sharp Abdominal Pain,1946
+Fatigue,Shortness Of Breath,1939
+Dizziness,Headache,1852
+Cough,Nasal Congestion,1815
+Headache,Vomiting,1800
+Cough,Vomiting,1743
+Nausea,Shortness Of Breath,1737
+Cough,Sharp Abdominal Pain,1723
+Nausea,Weakness,1722
+Back Pain,Sharp Abdominal Pain,1716
+Cough,Leg Pain,1715
+Fever,Shortness Of Breath,1712
+Sharp Abdominal Pain,Weakness,1706
+Dizziness,Fatigue,1691
+Fever,Vomiting,1680
+Fever,Leg Pain,1669
+Cough,Emotional Symptoms,1660
+Dizziness,Sharp Abdominal Pain,1660
+Dizziness,Vomiting,1658
+Fever,Sharp Abdominal Pain,1653
+Cough,Weakness,1652
+Emotional Symptoms,Headache,1649
+Back Pain,Headache,1638
+Fatigue,Weakness,1630
+Depressive Or Psychotic Symptoms,Headache,1629
+Dizziness,Emotional Symptoms,1626
+Emotional Symptoms,Sharp Abdominal Pain,1603
+Cough,Elbow Weakness,1595
+Fever,Nausea,1594
+Cough,Nausea,1592
+Cough,Headache,1592
+Fever,Headache,1586
+Shortness Of Breath,Vomiting,1585
+Difficulty Speaking,Headache,1575
+Elbow Weakness,Fever,1571
+Back Pain,Leg Pain,1568
+Headache,Shortness Of Breath,1563
+Fever,Nasal Congestion,1561
+Knee Pain,Leg Pain,1557
+Emotional Symptoms,Nausea,1550
+Back Pain,Vomiting,1538
+Headache,Nausea,1537
+Vomiting,Weakness,1534
+Sharp Chest Pain,Weakness,1529
+Dizziness,Sharp Chest Pain,1522
+Emotional Symptoms,Vomiting,1514
+Cough,Sharp Chest Pain,1513
+Cough,Dizziness,1510
+Leg Pain,Sharp Abdominal Pain,1509
+Back Pain,Fever,1505
+Sharp Chest Pain,Vomiting,1505
+Emotional Symptoms,Fever,1499
+Fever,Sharp Chest Pain,1493
+Emotional Symptoms,Weakness,1493
+Headache,Sharp Abdominal Pain,1491
+Fever,Weakness,1484
+Headache,Leg Pain,1473
+Emotional Symptoms,Shortness Of Breath,1468
+Headache,Weakness,1456
+Involuntary Urination,Sharp Abdominal Pain,1449
+Sharp Abdominal Pain,Sharp Chest Pain,1432
+Anxiety And Nervousness,Insomnia,1432
+Leg Pain,Wrist Pain,1425
+Nausea,Sharp Chest Pain,1418
+Back Pain,Shortness Of Breath,1412
+Fatigue,Sharp Abdominal Pain,1411
+Decreased Appetite,Sharp Abdominal Pain,1406
+Dizziness,Fever,1391
+Back Pain,Cough,1390
+Back Pain,Emotional Symptoms,1390
+Headache,Problems With Movement,1385
+Leg Pain,Shortness Of Breath,1383
+Cough,Decreased Appetite,1379
+Leg Pain,Weakness,1375
+Fever,Knee Pain,1374
+Emotional Symptoms,Leg Pain,1371
+Cough,Difficulty Speaking,1363
+Back Pain,Involuntary Urination,1363
+Headache,Sharp Chest Pain,1362
+Lower Abdominal Pain,Sharp Abdominal Pain,1361
+Retention Of Urine,Sharp Abdominal Pain,1358
+Back Pain,Weakness,1358
+Decreased Appetite,Fever,1355
+Dizziness,Leg Pain,1353
+Difficulty Speaking,Skin Growth,1353
+Insomnia,Sharp Abdominal Pain,1350
+Difficulty Speaking,Fever,1349
+Cough,Fatigue,1347
+Elbow Weakness,Leg Pain,1345
+Knee Pain,Wrist Pain,1345
+Depressive Or Psychotic Symptoms,Vomiting,1329
+Fever,Skin Growth,1326
+Elbow Weakness,Emotional Symptoms,1324
+Elbow Weakness,Wrist Pain,1319
+Back Pain,Decreased Appetite,1316
+Involuntary Urination,Vomiting,1316
+Difficulty Breathing,Shortness Of Breath,1315
+Difficulty Speaking,Problems With Movement,1313
+Fatigue,Leg Pain,1311
+Leg Pain,Skin Lesion,1308
+Depressive Or Psychotic Symptoms,Dizziness,1308
+Back Pain,Nausea,1304
+Fatigue,Nausea,1302
+Back Pain,Dizziness,1295
+Decreased Appetite,Headache,1295
+Depressive Or Psychotic Symptoms,Sharp Abdominal Pain,1293
+Back Pain,Sharp Chest Pain,1291
+Constipation,Sharp Abdominal Pain,1289
+Disturbance Of Memory,Headache,1286
+Knee Pain,Sharp Abdominal Pain,1278
+Depressive Or Psychotic Symptoms,Emotional Symptoms,1277
+Nasal Congestion,Vomiting,1276
+Leg Pain,Problems With Movement,1274
+Difficulty Speaking,Leg Pain,1274
+Cough,Knee Pain,1271
+Insomnia,Shortness Of Breath,1269
+Leg Pain,Nausea,1269
+Back Pain,Depressive Or Psychotic Symptoms,1269
+Back Pain,Skin Growth,1267
+Decreased Appetite,Vomiting,1266
+Back Pain,Lower Abdominal Pain,1263
+Back Pain,Retention Of Urine,1261
+Abnormal Involuntary Movements,Headache,1258
+Emotional Symptoms,Fatigue,1249
+Back Pain,Problems With Movement,1247
+Leg Pain,Vomiting,1245
+Constipation,Fever,1243
+Headache,Skin Growth,1241
+Elbow Weakness,Sharp Abdominal Pain,1240
+Constipation,Cough,1239
+Cough,Wrist Pain,1237
+Cough,Insomnia,1233
+Hip Pain,Leg Pain,1231
+Fever,Wrist Pain,1226
+Depressive Or Psychotic Symptoms,Shortness Of Breath,1225
+Depressive Or Psychotic Symptoms,Difficulty Speaking,1221
+Decreased Appetite,Emotional Symptoms,1220
+Difficulty Speaking,Skin Lesion,1217
+Skin Growth,Skin Lesion,1216
+Fatigue,Headache,1214
+Difficulty Speaking,Nasal Congestion,1211
+Headache,Involuntary Urination,1209
+Retention Of Urine,Vomiting,1209
+Elbow Weakness,Knee Pain,1209
+Palpitations,Shortness Of Breath,1206
+Headache,Nasal Congestion,1201
+Depressive Or Psychotic Symptoms,Insomnia,1199
+Cough,Sore Throat,1198
+Abnormal Appearing Skin,Skin Lesion,1197
+Back Pain,Difficulty Speaking,1197
+Back Pain,Low Back Pain,1197
+Headache,Seizures,1195
+Emotional Symptoms,Insomnia,1195
+Foot Or Toe Swelling,Leg Pain,1195
+Peripheral Edema,Sharp Chest Pain,1193
+Difficulty Breathing,Sharp Chest Pain,1192
+Difficulty Speaking,Dizziness,1191
+Back Pain,Fatigue,1188
+Dizziness,Insomnia,1186
+Fatigue,Sharp Chest Pain,1185
+Back Pain,Knee Pain,1184
+Fainting,Shortness Of Breath,1182
+Anxiety And Nervousness,Sharp Abdominal Pain,1182
+Depressive Or Psychotic Symptoms,Problems With Movement,1180
+Emotional Symptoms,Involuntary Urination,1180
+Depressive Or Psychotic Symptoms,Seizures,1176
+Emotional Symptoms,Knee Pain,1176
+Headache,Skin Lesion,1175
+Difficulty Speaking,Knee Pain,1172
+Elbow Weakness,Headache,1170
+Knee Pain,Skin Growth,1170
+Abnormal Appearing Skin,Skin Swelling,1164
+Depressive Or Psychotic Symptoms,Leg Pain,1162
+Anxiety And Nervousness,Emotional Symptoms,1159
+Insomnia,Sleepiness,1158
+Hand Or Finger Pain,Leg Pain,1158
+Fatigue,Fever,1157
+Cough,Depressive Or Psychotic Symptoms,1156
+Leg Pain,Skin Growth,1155
+Constipation,Leg Pain,1155
+Burning Abdominal Pain,Sharp Abdominal Pain,1152
+Headache,Knee Pain,1151
+Back Pain,Blood In Urine,1149
+Back Pain,Skin Lesion,1149
+Constipation,Emotional Symptoms,1146
+Difficulty Speaking,Shortness Of Breath,1146
+Fever,Sore Throat,1145
+Headache,Insomnia,1145
+Peripheral Edema,Shortness Of Breath,1144
+Cough,Skin Growth,1143
+Sharp Abdominal Pain,Wrist Pain,1142
+Depressive Or Psychotic Symptoms,Skin Lesion,1142
+Difficulty Speaking,Elbow Weakness,1139
+Cough,Skin Lesion,1138
+Involuntary Urination,Retention Of Urine,1137
+Decreased Appetite,Shortness Of Breath,1131
+Disturbance Of Memory,Problems With Movement,1129
+Anxiety And Nervousness,Cough,1129
+Difficulty Speaking,Emotional Symptoms,1124
+Elbow Weakness,Nasal Congestion,1121
+Headache,Retention Of Urine,1120
+Nasal Congestion,Sore Throat,1120
+Dizziness,Fainting,1119
+Knee Lump Or Mass,Skin Growth,1119
+Leg Pain,Sharp Chest Pain,1117
+Sharp Abdominal Pain,Side Pain,1112
+Fever,Retention Of Urine,1109
+Abnormal Appearing Skin,Skin Growth,1109
+Ache All Over,Back Pain,1108
+Anxiety And Nervousness,Shortness Of Breath,1106
+Nasal Congestion,Shortness Of Breath,1105
+Dizziness,Problems With Movement,1104
+Lower Abdominal Pain,Vomiting,1104
+Leg Pain,Nasal Congestion,1096
+Elbow Weakness,Nausea,1093
+Depressive Or Psychotic Symptoms,Fever,1092
+Knee Pain,Skin Lesion,1092
+Leg Pain,Low Back Pain,1091
+Depressive Or Psychotic Symptoms,Involuntary Urination,1091
+Cough,Retention Of Urine,1089
+Knee Lump Or Mass,Leg Pain,1089
+Hand Or Finger Pain,Hip Pain,1088
+Blood In Urine,Sharp Abdominal Pain,1087
+Decreased Appetite,Depressive Or Psychotic Symptoms,1086
+Fever,Pulling At Ears,1085
+Problems With Movement,Skin Growth,1081
+Anxiety And Nervousness,Depressive Or Psychotic Symptoms,1079
+Dizziness,Involuntary Urination,1078
+Constipation,Knee Pain,1078
+Difficulty Speaking,Disturbance Of Memory,1078
+Sharp Abdominal Pain,Skin Growth,1077
+Cough,Sleepiness,1076
+Elbow Weakness,Vomiting,1076
+Fatigue,Involuntary Urination,1076
+Difficulty Speaking,Vomiting,1074
+Involuntary Urination,Weakness,1073
+Fatigue,Problems With Movement,1072
+Fever,Insomnia,1071
+Headache,Lower Abdominal Pain,1068
+Hip Pain,Knee Pain,1068
+Cough,Involuntary Urination,1067
+Fever,Skin Lesion,1065
+Involuntary Urination,Leg Pain,1062
+Problems With Movement,Sharp Abdominal Pain,1061
+Side Pain,Vomiting,1060
+Knee Pain,Problems With Movement,1059
+Sharp Abdominal Pain,Suprapubic Pain,1058
+Anxiety And Nervousness,Dizziness,1058
+Decreased Appetite,Weakness,1057
+Difficulty Speaking,Sharp Abdominal Pain,1057
+Decreased Appetite,Leg Pain,1056
+Emotional Symptoms,Nasal Congestion,1055
+Knee Pain,Shortness Of Breath,1054
+Problems With Movement,Skin Lesion,1054
+Sharp Abdominal Pain,Sleepiness,1053
+Blood In Urine,Involuntary Urination,1053
+Foot Or Toe Swelling,Skin Lesion,1053
+Fever,Knee Lump Or Mass,1052
+Low Back Pain,Problems With Movement,1052
+Cough,Difficulty Breathing,1050
+Sharp Abdominal Pain,Skin Lesion,1050
+Dizziness,Knee Pain,1047
+Fatigue,Knee Pain,1047
+Involuntary Urination,Shortness Of Breath,1047
+Knee Lump Or Mass,Knee Pain,1046
+Depressive Or Psychotic Symptoms,Fainting,1046
+Knee Pain,Weakness,1045
+Low Back Pain,Sharp Abdominal Pain,1045
+Headache,Peripheral Edema,1044
+Burning Abdominal Pain,Vomiting,1042
+Low Back Pain,Vomiting,1042
+Difficulty Speaking,Knee Lump Or Mass,1040
+Back Pain,Insomnia,1039
+Depressive Or Psychotic Symptoms,Retention Of Urine,1039
+Depressive Or Psychotic Symptoms,Knee Pain,1039
+Fatigue,Insomnia,1039
+Fever,Lower Abdominal Pain,1038
+Back Pain,Elbow Weakness,1038
+Nasal Congestion,Skin Growth,1038
+Anxiety And Nervousness,Headache,1038
+Back Pain,Disturbance Of Memory,1037
+Decreased Appetite,Nausea,1037
+Fatigue,Vomiting,1036
+Emotional Symptoms,Wrist Pain,1035
+Constipation,Nausea,1035
+Difficulty Speaking,Wrist Pain,1035
+Depressive Or Psychotic Symptoms,Nausea,1032
+Suprapubic Pain,Vomiting,1030
+Elbow Weakness,Shortness Of Breath,1029
+Seizures,Vomiting,1028
+Shortness Of Breath,Sleepiness,1027
+Headache,Low Back Pain,1027
+Peripheral Edema,Weakness,1027
+Dizziness,Elbow Weakness,1026
+Lower Abdominal Pain,Skin Growth,1025
+Fainting,Sharp Abdominal Pain,1024
+Difficulty Speaking,Weakness,1024
+Fainting,Headache,1023
+Decreased Appetite,Dizziness,1023
+Insomnia,Leg Pain,1022
+Burning Abdominal Pain,Nausea,1022
+Back Pain,Side Pain,1021
+Hand Or Finger Swelling,Leg Pain,1020
+Cough,Seizures,1017
+Elbow Weakness,Weakness,1017
+Skin Lesion,Skin Swelling,1017
+Involuntary Urination,Knee Pain,1017
+Problems With Movement,Shortness Of Breath,1016
+Constipation,Shortness Of Breath,1016
+Cough,Foot Or Toe Swelling,1014
+Involuntary Urination,Low Back Pain,1014
+Seizures,Sharp Abdominal Pain,1013
+Cough,Pulling At Ears,1012
+Back Pain,Seizures,1012
+Nasal Congestion,Sharp Abdominal Pain,1012
+Constipation,Dizziness,1012
+Abnormal Appearing Skin,Difficulty Speaking,1011
+Leg Pain,Seizures,1011
+Back Pain,Suprapubic Pain,1011
+Emotional Symptoms,Problems With Movement,1011
+Decreased Appetite,Involuntary Urination,1011
+Hand Or Finger Pain,Knee Pain,1010
+Fever,Peripheral Edema,1009
+Constipation,Vomiting,1009
+Constipation,Weakness,1008
+Leg Pain,Sleepiness,1005
+Dizziness,Palpitations,1004
+Blood In Urine,Skin Growth,1004
+Decreased Appetite,Retention Of Urine,1004
+Constipation,Elbow Weakness,1004
+Blood In Urine,Fever,1002
+Depressive Or Psychotic Symptoms,Disturbance Of Memory,1002
+Fever,Involuntary Urination,1001
+Nasal Congestion,Skin Lesion,1001
+Difficulty Speaking,Seizures,1001
+Cough,Knee Lump Or Mass,1000
+Involuntary Urination,Problems With Movement,1000
+Difficulty Breathing,Weakness,1000
+Fever,Suprapubic Pain,999
+Emotional Symptoms,Sharp Chest Pain,999
+Foot Or Toe Swelling,Hand Or Finger Pain,999
+Difficulty Speaking,Involuntary Urination,999
+Problems With Movement,Weakness,996
+Abnormal Appearing Skin,Fever,995
+Abnormal Appearing Skin,Leg Pain,995
+Coryza,Fever,993
+Coryza,Cough,993
+Knee Lump Or Mass,Nasal Congestion,992
+Involuntary Urination,Nausea,992
+Coryza,Nasal Congestion,991
+Difficulty Speaking,Low Back Pain,989
+Constipation,Headache,987
+Foot Or Toe Swelling,Hip Pain,986
+Emotional Symptoms,Retention Of Urine,983
+Decreased Appetite,Skin Growth,983
+Headache,Wrist Pain,981
+Insomnia,Vomiting,981
+Insomnia,Weakness,981
+Fainting,Vomiting,981
+Difficulty Breathing,Sharp Abdominal Pain,981
+Headache,Swollen Lymph Nodes,979
+Back Pain,Hip Pain,979
+Blood In Urine,Decreased Appetite,979
+Constipation,Decreased Appetite,978
+Palpitations,Sharp Chest Pain,978
+Low Back Pain,Skin Growth,978
+Anxiety And Nervousness,Back Pain,978
+Shortness Of Breath,Swollen Lymph Nodes,977
+Back Pain,Constipation,977
+Involuntary Urination,Skin Growth,977
+Back Pain,Wrist Pain,976
+Elbow Weakness,Skin Growth,976
+Problems With Movement,Vomiting,976
+Fatigue,Sleepiness,976
+Involuntary Urination,Lower Abdominal Pain,976
+Hand Or Finger Pain,Hand Or Finger Swelling,975
+Anxiety And Nervousness,Fever,975
+Lower Abdominal Pain,Retention Of Urine,973
+Foot Or Toe Swelling,Hand Or Finger Swelling,973
+Skin Growth,Skin Swelling,973
+Retention Of Urine,Shortness Of Breath,972
+Decreased Appetite,Difficulty Speaking,972
+Anxiety And Nervousness,Leg Pain,972
+Disturbance Of Memory,Leg Pain,971
+Irregular Heartbeat,Shortness Of Breath,971
+Headache,Pulling At Ears,970
+Abnormal Involuntary Movements,Difficulty Speaking,970
+Cough,Fainting,969
+Depressive Or Psychotic Symptoms,Fatigue,968
+Dizziness,Peripheral Edema,967
+Nasal Congestion,Weakness,967
+Swollen Lymph Nodes,Weakness,967
+Cough,Problems With Movement,966
+Difficulty Speaking,Fatigue,966
+Insomnia,Nausea,965
+Emotional Symptoms,Skin Growth,965
+Decreased Appetite,Sharp Chest Pain,965
+Involuntary Urination,Skin Lesion,965
+Depressive Or Psychotic Symptoms,Weakness,964
+Nausea,Retention Of Urine,963
+Knee Lump Or Mass,Skin Lesion,963
+Depressive Or Psychotic Symptoms,Sharp Chest Pain,963
+Diminished Vision,Headache,963
+Foot Or Toe Pain,Leg Pain,963
+Disturbance Of Memory,Dizziness,961
+Coryza,Sore Throat,961
+Fever,Side Pain,959
+Abnormal Appearing Skin,Back Pain,958
+Difficulty Speaking,Hand Or Finger Pain,957
+Abnormal Involuntary Movements,Insomnia,957
+Blood In Urine,Emotional Symptoms,956
+Chills,Fever,956
+Foot Or Toe Swelling,Headache,956
+Abnormal Involuntary Movements,Vomiting,956
+Ache All Over,Leg Pain,955
+Dizziness,Retention Of Urine,955
+Hand Or Finger Pain,Wrist Pain,955
+Hand Or Finger Swelling,Wrist Pain,954
+Fever,Foot Or Toe Swelling,953
+Headache,Knee Lump Or Mass,953
+Fainting,Weakness,953
+Skin Growth,Vomiting,953
+Abnormal Appearing Skin,Cough,952
+Cough,Lack Of Growth,951
+Skin Lesion,Wrist Pain,951
+Emotional Symptoms,Pulling At Ears,950
+Emotional Symptoms,Skin Lesion,949
+Foot Or Toe Pain,Foot Or Toe Swelling,949
+Ache All Over,Headache,947
+Nasal Congestion,Sharp Chest Pain,947
+Back Pain,Nasal Congestion,945
+Abnormal Appearing Skin,Knee Pain,944
+Difficulty Speaking,Hip Pain,943
+Abnormal Appearing Skin,Foot Or Toe Swelling,942
+Back Pain,Joint Pain,942
+Cough,Hip Pain,941
+Headache,Hip Pain,941
+Back Pain,Knee Lump Or Mass,940
+Blood In Urine,Vomiting,940
+Constipation,Wrist Pain,940
+Cough,Hand Or Finger Pain,939
+Blood In Urine,Retention Of Urine,939
+Difficulty Speaking,Nausea,939
+Problems With Movement,Seizures,938
+Chills,Decreased Appetite,938
+Headache,Palpitations,937
+Elbow Weakness,Retention Of Urine,937
+Skin Lesion,Vomiting,937
+Back Pain,Hand Or Finger Pain,936
+Insomnia,Lack Of Growth,935
+Constipation,Insomnia,935
+Elbow Weakness,Skin Lesion,934
+Blood In Urine,Suprapubic Pain,934
+Fainting,Nausea,934
+Decreased Appetite,Knee Pain,933
+Shortness Of Breath,Skin Growth,932
+Knee Pain,Nausea,932
+Decreased Appetite,Insomnia,932
+Involuntary Urination,Seizures,932
+Anxiety And Nervousness,Weakness,932
+Hip Pain,Wrist Pain,931
+Hand Or Finger Swelling,Hip Pain,931
+Nausea,Peripheral Edema,929
+Dizziness,Skin Growth,929
+Abnormal Appearing Skin,Sharp Abdominal Pain,929
+Chills,Shortness Of Breath,929
+Back Pain,Foot Or Toe Swelling,928
+Skin Growth,Weakness,928
+Depressive Or Psychotic Symptoms,Foot Or Toe Swelling,927
+Cough,Feeling Ill,926
+Shortness Of Breath,Sore Throat,926
+Diminished Hearing,Dizziness,926
+Difficulty Breathing,Vomiting,926
+Foot Or Toe Pain,Skin Lesion,926
+Disturbance Of Memory,Insomnia,925
+Blood In Urine,Lower Abdominal Pain,925
+Difficulty Speaking,Sharp Chest Pain,924
+Cough,Skin Swelling,923
+Diminished Hearing,Headache,923
+Fever,Skin Swelling,921
+Dizziness,Swollen Lymph Nodes,921
+Emotional Symptoms,Sleepiness,921
+Difficulty Speaking,Pulling At Ears,920
+Emotional Symptoms,Lack Of Growth,919
+Headache,Pain In Eye,918
+Back Pain,Lower Body Pain,918
+Skin Growth,Wrist Pain,918
+Abnormal Involuntary Movements,Cough,918
+Back Pain,Pulling At Ears,917
+Sharp Chest Pain,Skin Growth,917

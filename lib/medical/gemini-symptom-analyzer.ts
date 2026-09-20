@@ -256,7 +256,7 @@ Respond ONLY with a valid JSON object adhering strictly to this schema:
   }
 
   // 5. High-fidelity Deterministic Clinical Intelligence Fallback
-  return synthesizeDeterministicDiagnosis(input, resolvedSymptoms, topGraphDiseases, hasCriticalRedFlag);
+  return synthesizeDeterministicDiagnosis(input, resolvedSymptoms, topGraphDiseases, !!hasCriticalRedFlag);
 }
 
 /**

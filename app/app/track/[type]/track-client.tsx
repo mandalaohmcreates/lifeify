@@ -5,6 +5,15 @@ import { TriFactorQuiz } from "@/components/health/tri-factor-quiz";
 import { SleepQuiz } from "@/components/health/quizzes/sleep-quiz";
 import { RecoveryQuiz } from "@/components/health/quizzes/recovery-quiz";
 import { MoodQuiz } from "@/components/health/quizzes/mood-quiz";
+import {
+  LineChart,
+  Line,
+  XAxis,
+  YAxis,
+  Tooltip,
+  ResponsiveContainer,
+  CartesianGrid,
+} from "recharts";
 
 interface TrackClientProps {
   type: string;
@@ -67,6 +76,14 @@ export function TrackClient({ type, unit, initialValue, recentLogs }: TrackClien
       setLoading(false);
     }
   };
+
+  const chartData = logs
+    .slice()
+    .reverse()
+    .map((l) => ({
+      date: new Date(l.startTime).toLocaleDateString("en-US", { month: "short", day: "numeric" }),
+      value: l.value,
+    }));
 
   return (
     <div className="space-y-6">
@@ -136,6 +153,7 @@ export function TrackClient({ type, unit, initialValue, recentLogs }: TrackClien
         </div>
       )}
 
+      {/* Manual Logging Form */}
       <div className="lif-card space-y-4">
         <h3 className="font-bold text-ink capitalize">
           {isTriFactor ? `Or Log ${type.replace(/_/g, " ")} Manually` : `Log ${type.replace(/_/g, " ")}`}
@@ -162,6 +180,28 @@ export function TrackClient({ type, unit, initialValue, recentLogs }: TrackClien
         </form>
       </div>
 
+      {/* 30-Day Trend Chart */}
+      {chartData.length >= 2 && (
+        <div className="lif-card space-y-3">
+          <div className="flex items-center justify-between">
+            <h3 className="font-bold text-sm text-ink capitalize">{type.replace(/_/g, " ")} Trend</h3>
+            <span className="text-xs text-ink-muted">{unit}</span>
+          </div>
+          <div className="h-44 w-full">
+            <ResponsiveContainer width="100%" height="100%">
+              <LineChart data={chartData}>
+                <CartesianGrid strokeDasharray="3 3" opacity={0.15} />
+                <XAxis dataKey="date" tick={{ fontSize: 10 }} />
+                <YAxis domain={["auto", "auto"]} tick={{ fontSize: 10 }} />
+                <Tooltip />
+                <Line type="monotone" dataKey="value" stroke="#0E7C6B" strokeWidth={2.5} dot={{ r: 3 }} name={type} />
+              </LineChart>
+            </ResponsiveContainer>
+          </div>
+        </div>
+      )}
+
+      {/* Recent Logs List */}
       <div className="lif-card space-y-3">
         <h3 className="font-bold text-sm text-ink">Recent Logs</h3>
         {logs.length === 0 ? (

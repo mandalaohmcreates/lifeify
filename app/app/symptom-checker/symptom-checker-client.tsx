@@ -90,7 +90,7 @@ export function SymptomCheckerClient() {
   return (
     <div className="mx-auto max-w-4xl space-y-6 p-4 sm:p-6 animate-fadeIn">
       {/* Header */}
-      <div className="flex items-center justify-between">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
           <h1 className="text-2xl font-black tracking-tight text-ink flex items-center gap-2">
             <span>🩺</span> Clinical Symptom Triage Wizard
@@ -99,9 +99,17 @@ export function SymptomCheckerClient() {
             Deterministic decision-tree analysis according to ICMR & international clinical safety pathways.
           </p>
         </div>
-        <span className="rounded-full bg-primary-soft px-3 py-1 text-xs font-bold text-primary-dark">
-          Deterministic Rule Engine
-        </span>
+        <div className="flex items-center gap-2">
+          <a
+            href="/symptom-analyzer"
+            className="rounded-full bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200 dark:border-indigo-800 px-3 py-1 text-xs font-bold text-indigo-700 dark:text-indigo-300 hover:bg-indigo-100 transition-colors flex items-center gap-1"
+          >
+            <span>✨</span> Open Knowledge Graph Inference
+          </a>
+          <span className="rounded-full bg-primary-soft px-3 py-1 text-xs font-bold text-primary-dark">
+            Deterministic Rule Engine
+          </span>
+        </div>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">

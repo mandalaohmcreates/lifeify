@@ -38,7 +38,7 @@ export function EmergencyReadingModal({
           osc.start();
           osc.stop(ctx.currentTime + 0.6);
         }
-      } catch (err) {
+      } catch {
         // Audio auto-play might be restricted until user interacts
       }
     }

@@ -107,6 +107,11 @@ export function getOcrProvider(): OCRProvider {
   }
 }
 
+export async function runOCR(file: Buffer, mimeType: string): Promise<OcrResult> {
+  const provider = getOcrProvider();
+  return provider.extract(file, mimeType);
+}
+
 export type ParsedPrescriptionItem = {
   name: string;
   dose?: string;

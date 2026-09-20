@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { CheckCircle2, ArrowRight, RefreshCw } from "lucide-react";
+import { CheckCircle2, ArrowRight, RefreshCw, Upload, FileText } from "lucide-react";
 
 interface ParsedMed {
   id?: string;
@@ -16,7 +16,9 @@ interface ParsedMed {
 
 export function ScanClient() {
   const [step, setStep] = useState<"input" | "review" | "done">("input");
+  const [inputTab, setInputTab] = useState<"text" | "upload">("text");
   const [rawText, setRawText] = useState("");
+  const [selectedFile, setSelectedFile] = useState<File | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
@@ -33,16 +35,29 @@ Rx:
 3. Cap Omeprazole 20mg - 1 capsule BD before meals for 14 days`;
 
   const handleParse = async () => {
-    if (!rawText.trim()) return;
+    if (inputTab === "text" && !rawText.trim()) return;
+    if (inputTab === "upload" && !selectedFile) return;
+
     setLoading(true);
     setError("");
 
     try {
-      const res = await fetch("/api/ocr/parse", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ rawText }),
-      });
+      let res: Response;
+      if (inputTab === "upload" && selectedFile) {
+        const formData = new FormData();
+        formData.append("file", selectedFile);
+        res = await fetch("/api/ocr/parse", {
+          method: "POST",
+          body: formData,
+        });
+      } else {
+        res = await fetch("/api/ocr/parse", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ rawText }),
+        });
+      }
+
       const data = await res.json();
       if (!res.ok || !data.ok) {
         throw new Error(data.error || "Failed to parse prescription");
@@ -121,27 +136,86 @@ Rx:
       {/* Step 1: Input */}
       {step === "input" && (
         <div className="rounded-2xl border border-line bg-surface p-6 shadow-sm space-y-4 animate-slideUp">
-          <div className="flex items-center justify-between">
-            <label className="text-sm font-semibold text-ink">
-              Paste Prescription Text or Doctor Notes
-            </label>
+          {/* Mode Switcher */}
+          <div className="flex items-center gap-2 border-b border-line pb-3">
             <button
               type="button"
-              onClick={() => setRawText(samplePrescription)}
-              className="text-xs text-primary font-medium hover:underline flex items-center gap-1"
+              onClick={() => setInputTab("text")}
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold transition-all ${
+                inputTab === "text"
+                  ? "bg-primary text-white"
+                  : "bg-surface-subtle text-ink-soft hover:text-ink"
+              }`}
             >
-              <span>✨</span>
-              Load Sample Prescription
+              <FileText className="w-3.5 h-3.5" />
+              <span>Paste Text</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setInputTab("upload")}
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold transition-all ${
+                inputTab === "upload"
+                  ? "bg-primary text-white"
+                  : "bg-surface-subtle text-ink-soft hover:text-ink"
+              }`}
+            >
+              <Upload className="w-3.5 h-3.5" />
+              <span>Upload Document / Image</span>
             </button>
           </div>
 
-          <textarea
-            rows={7}
-            placeholder="e.g. Tab Metformin 500mg OD for 30 days..."
-            value={rawText}
-            onChange={(e) => setRawText(e.target.value)}
-            className="lif-input w-full p-4 font-mono text-xs focus:ring-2 focus:ring-primary"
-          />
+          {inputTab === "text" ? (
+            <div className="space-y-3">
+              <div className="flex items-center justify-between">
+                <label className="text-sm font-semibold text-ink">
+                  Paste Prescription Text or Doctor Notes
+                </label>
+                <button
+                  type="button"
+                  onClick={() => setRawText(samplePrescription)}
+                  className="text-xs text-primary font-medium hover:underline flex items-center gap-1"
+                >
+                  <span>✨</span>
+                  Load Sample Prescription
+                </button>
+              </div>
+
+              <textarea
+                rows={7}
+                placeholder="e.g. Tab Metformin 500mg OD for 30 days..."
+                value={rawText}
+                onChange={(e) => setRawText(e.target.value)}
+                className="lif-input w-full p-4 font-mono text-xs focus:ring-2 focus:ring-primary"
+              />
+            </div>
+          ) : (
+            <div className="space-y-3">
+              <label className="text-sm font-semibold text-ink block">
+                Select Prescription Photo or PDF
+              </label>
+              <div className="border-2 border-dashed border-line rounded-2xl p-8 text-center space-y-3 bg-surface-subtle/40 hover:bg-surface-subtle transition-colors">
+                <Upload className="w-8 h-8 mx-auto text-ink-muted" />
+                <div>
+                  <input
+                    type="file"
+                    accept="image/*,application/pdf"
+                    onChange={(e) => setSelectedFile(e.target.files?.[0] || null)}
+                    className="hidden"
+                    id="rx-file-input"
+                  />
+                  <label
+                    htmlFor="rx-file-input"
+                    className="lif-btn-secondary text-xs cursor-pointer inline-block"
+                  >
+                    {selectedFile ? selectedFile.name : "Choose Prescription File"}
+                  </label>
+                </div>
+                <p className="text-[11px] text-ink-muted">
+                  Supports JPG, PNG, PDF formats. Text will be extracted deterministically.
+                </p>
+              </div>
+            </div>
+          )}
 
           <div className="p-3 bg-accent-soft border border-accent/30 rounded-xl text-xs text-accent">
             <strong>Deterministic Safety Rule:</strong> Our engine parses medication frequency, dosage, and duration patterns using strict rules. Nothing is added to your active medications until you review line-by-line.
@@ -150,7 +224,7 @@ Rx:
           <div className="flex justify-end">
             <button
               onClick={handleParse}
-              disabled={loading || !rawText.trim()}
+              disabled={loading || (inputTab === "text" ? !rawText.trim() : !selectedFile)}
               className="lif-btn-primary flex items-center gap-2"
             >
               {loading ? (
@@ -183,7 +257,7 @@ Rx:
               onClick={() => setStep("input")}
               className="text-xs text-ink-muted hover:text-ink"
             >
-              ← Edit Raw Text
+              ← Edit Input
             </button>
           </div>
 
@@ -345,6 +419,7 @@ Rx:
               onClick={() => {
                 setStep("input");
                 setRawText("");
+                setSelectedFile(null);
                 setMedicines([]);
               }}
               className="lif-btn-secondary"

@@ -1,6 +1,6 @@
 import "server-only";
 import { SignJWT, jwtVerify } from "jose";
-import { cookies } from "next/headers";
+import { cookies, headers } from "next/headers";
 import { prisma } from "@/lib/db";
 import { env } from "@/lib/config";
 import { UnauthorizedError, ForbiddenError } from "@/lib/errors";
@@ -57,10 +57,28 @@ export async function verifyToken(token: string): Promise<SessionPayload | null>
 }
 
 export async function getSession(): Promise<SessionPayload | null> {
-  const store = await cookies();
-  const token = store.get(COOKIE_NAME)?.value;
-  if (!token) return null;
-  return verifyToken(token);
+  // 1. Check Bearer Authorization header (Mobile clients: Android / iOS)
+  try {
+    const reqHeaders = await headers();
+    const authHeader = reqHeaders.get("authorization");
+    if (authHeader && authHeader.startsWith("Bearer ")) {
+      const bearerToken = authHeader.substring(7).trim();
+      const verified = await verifyToken(bearerToken);
+      if (verified) return verified;
+    }
+  } catch {
+    // Ignore header resolution errors in static rendering contexts
+  }
+
+  // 2. Check Cookie (Web client)
+  try {
+    const store = await cookies();
+    const token = store.get(COOKIE_NAME)?.value;
+    if (!token) return null;
+    return verifyToken(token);
+  } catch {
+    return null;
+  }
 }
 
 export async function getCurrentUser() {

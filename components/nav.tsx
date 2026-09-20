@@ -22,6 +22,9 @@ export const NAV_SECTIONS: NavSection[] = [
     items: [
       { href: "/app/health-intelligence", label: "Health Intelligence", emoji: "⚡", badge: "CORE" },
       { href: "/app/dashboard", label: "Overview", emoji: "🏠" },
+      { href: "/app/plans/fitness", label: "Fitness AI", emoji: "🏃", badge: "AI" },
+      { href: "/fitness-player", label: "3D Workout Studio", emoji: "🦾", badge: "3D" },
+      { href: "/app/nutrition", label: "Nutrition AI", emoji: "🥗", badge: "AI" },
       { href: "/app/timeline", label: "Health Timeline", emoji: "📅" },
       { href: "/app/calendar", label: "Health Calendar", emoji: "🗓️" },
       { href: "/app/goals", label: "Health Goals", emoji: "🎯" },
@@ -62,10 +65,10 @@ export const NAV_SECTIONS: NavSection[] = [
 
 const MOBILE_ITEMS = [
   { href: "/app/dashboard", label: "Summary", emoji: "🧡" },
-  { href: "/app/features", label: "Browse", emoji: "🗂️" },
+  { href: "/app/plans/fitness", label: "Fitness", emoji: "🏃" },
+  { href: "/app/nutrition", label: "Nutrition", emoji: "🥗" },
   { href: "/app/medications", label: "Meds", emoji: "💊" },
-  { href: "/app/family", label: "Sharing", emoji: "👨‍👩‍👧" },
-  { href: "/app/emergency-card", label: "Medical ID", emoji: "🚨" },
+  { href: "/app/emergency-card", label: "SOS", emoji: "🚨" },
 ];
 
 export function Sidebar({ isAdmin }: { isAdmin: boolean }) {
