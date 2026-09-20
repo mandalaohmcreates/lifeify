@@ -1,91 +1,148 @@
-export interface PerformanceInput {
-  exerciseId: string;
-  targetSets: number;
-  targetReps: number;
-  completedSets: number;
-  completedReps: number;
-  previousWeightKg: number;
-  rpe?: number; // Rate of Perceived Exertion (1 - 10)
+import { prisma } from "@/lib/prisma";
+
+export interface SetPerformance {
+  weightKg: number;
+  reps: number;
+  rpe?: number;
+  targetReps?: number;
 }
 
-export interface ProgressionRecommendation {
-  exerciseId: string;
-  previousWeightKg: number;
-  previousReps: number;
+export interface OverloadRecommendation {
   recommendedWeightKg: number;
-  recommendedReps: number;
-  action: "INCREASE_LOAD" | "MAINTAIN_LOAD" | "DELOAD";
+  recommendedReps: string;
   reasoning: string;
+  loadChangeKg: number;
 }
 
 export class ProgressiveOverloadEngine {
-  /**
-   * Calculates deterministic overload recommendations based on performance metrics and RPE.
-   */
-  public static calculateProgression(input: PerformanceInput): ProgressionRecommendation {
-    const isRepsAchieved = input.completedReps >= input.targetReps;
-    const isSetsAchieved = input.completedSets >= input.targetSets;
-    const rpe = input.rpe !== undefined ? input.rpe : 8;
+  public static calculateOneRm(weightKg: number, reps: number): number {
+    if (reps <= 0 || weightKg <= 0) return 0;
+    if (reps === 1) return weightKg;
+    // Epley Formula: 1RM = Weight * (1 + Reps / 30)
+    return Math.round(weightKg * (1 + reps / 30) * 10) / 10;
+  }
 
-    // Bodyweight exercise special handling
-    if (input.previousWeightKg === 0) {
-      if (isRepsAchieved && isSetsAchieved && rpe <= 8) {
-        return {
-          exerciseId: input.exerciseId,
-          previousWeightKg: 0,
-          previousReps: input.completedReps,
-          recommendedWeightKg: 0,
-          recommendedReps: input.targetReps + 2,
-          action: "INCREASE_LOAD",
-          reasoning: `Target reps (${input.targetReps}) achieved easily at RPE ${rpe}. Recommended rep progression: +2 reps.`,
-        };
-      }
+  public static getNextRecommendation(
+    previousSets: SetPerformance[],
+    targetReps: number = 10
+  ): OverloadRecommendation {
+    if (!previousSets || previousSets.length === 0) {
       return {
-        exerciseId: input.exerciseId,
-        previousWeightKg: 0,
-        previousReps: input.completedReps,
-        recommendedWeightKg: 0,
-        recommendedReps: input.targetReps,
-        action: "MAINTAIN_LOAD",
-        reasoning: `Maintain current bodyweight rep target (${input.targetReps}) to build form consistency.`,
+        recommendedWeightKg: 20,
+        recommendedReps: `${targetReps}`,
+        reasoning: "Baseline initial set recommendation.",
+        loadChangeKg: 0,
       };
     }
 
-    // Weighted exercise progression
-    if (isRepsAchieved && isSetsAchieved && rpe <= 8) {
-      const loadIncrementKg = 2.5;
+    const lastSet = previousSets[previousSets.length - 1];
+    const avgWeight = previousSets.reduce((a, c) => a + c.weightKg, 0) / previousSets.length;
+    const avgRpe = previousSets.reduce((a, c) => a + (c.rpe || 8), 0) / previousSets.length;
+    const allHitTarget = previousSets.every((s) => s.reps >= targetReps);
+
+    if (allHitTarget && avgRpe <= 7.5) {
+      const increment = avgWeight >= 50 ? 2.5 : 1.25;
+      const nextWeight = Math.round((avgWeight + increment) * 10) / 10;
       return {
-        exerciseId: input.exerciseId,
-        previousWeightKg: input.previousWeightKg,
-        previousReps: input.completedReps,
-        recommendedWeightKg: input.previousWeightKg + loadIncrementKg,
-        recommendedReps: input.targetReps,
-        action: "INCREASE_LOAD",
-        reasoning: `Target reps (${input.targetReps}) achieved at low RPE (${rpe}). Recommended progression: +${loadIncrementKg} kg.`,
+        recommendedWeightKg: nextWeight,
+        recommendedReps: `${Math.max(6, targetReps - 2)}-${targetReps}`,
+        reasoning: `Hit all target reps with low exertion (RPE ${avgRpe.toFixed(1)}). Increased load by +${increment}kg.`,
+        loadChangeKg: increment,
       };
     }
 
-    if (rpe >= 9.5 || input.completedReps < Math.round(input.targetReps * 0.7)) {
-      const deloadWeight = Math.max(0, Math.round(input.previousWeightKg * 0.9 * 2) / 2);
+    if (allHitTarget && avgRpe <= 9) {
       return {
-        exerciseId: input.exerciseId,
-        previousWeightKg: input.previousWeightKg,
-        previousReps: input.completedReps,
-        recommendedWeightKg: deloadWeight,
-        recommendedReps: input.targetReps,
-        action: "DELOAD",
-        reasoning: `High perceived exertion (RPE ${rpe}) or missed reps. Temporary 10% deload to ${deloadWeight} kg for recovery.`,
+        recommendedWeightKg: avgWeight,
+        recommendedReps: `${targetReps + 1}`,
+        reasoning: `Maintained weight (${avgWeight}kg). Progressing rep target by +1 rep.`,
+        loadChangeKg: 0,
+      };
+    }
+
+    if (avgRpe >= 9.5) {
+      const reduction = avgWeight >= 40 ? 2.5 : 1.0;
+      const nextWeight = Math.max(0, Math.round((avgWeight - reduction) * 10) / 10);
+      return {
+        recommendedWeightKg: nextWeight,
+        recommendedReps: `${targetReps}`,
+        reasoning: `High perceived exertion (RPE ${avgRpe.toFixed(1)}). Deloading load slightly by -${reduction}kg for optimal recovery.`,
+        loadChangeKg: -reduction,
       };
     }
 
     return {
-      exerciseId: input.exerciseId,
-      previousWeightKg: input.previousWeightKg,
-      previousReps: input.completedReps,
-      recommendedWeightKg: input.previousWeightKg,
-      recommendedReps: input.targetReps,
-      action: "MAINTAIN_LOAD",
-      reasoning: `Maintain load at ${input.previousWeightKg} kg to solidify strength before increasing resistance.`,
+      recommendedWeightKg: avgWeight,
+      recommendedReps: `${targetReps}`,
+      reasoning: "Solid performance. Maintain current load to consolidate form.",
+      loadChangeKg: 0,
     };
+  }
+
+  public static async logCompletedSetAndCheckPR(
+    userId: string,
+    exerciseId: string,
+    exerciseName: string,
+    weightKg: number,
+    reps: number
+  ): Promise<{ isNewPr: boolean; prMessage?: string; prType?: string }> {
+    const oneRm = this.calculateOneRm(weightKg, reps);
+    const volume = weightKg * reps;
+
+    const existingPr = await prisma.exercisePR.findUnique({
+      where: { userId_exerciseId: { userId, exerciseId } },
+    });
+
+    if (!existingPr) {
+      await prisma.exercisePR.create({
+        data: {
+          userId,
+          exerciseId,
+          exerciseName,
+          maxWeightKg: weightKg,
+          maxReps: reps,
+          estimatedOneRm: oneRm,
+          maxVolumeKg: volume,
+        },
+      });
+      return {
+        isNewPr: true,
+        prType: "FIRST_PR",
+        prMessage: `🎉 First PR set for ${exerciseName}! ${weightKg}kg × ${reps} reps (1RM: ${oneRm}kg)`,
+      };
+    }
+
+    let isNewPr = false;
+    let prType = "";
+    let prMessage = "";
+
+    if (weightKg > existingPr.maxWeightKg) {
+      isNewPr = true;
+      prType = "MAX_WEIGHT";
+      prMessage = `🏆 NEW WEIGHT PR! ${weightKg}kg (Previous: ${existingPr.maxWeightKg}kg)`;
+    } else if (oneRm > existingPr.estimatedOneRm) {
+      isNewPr = true;
+      prType = "1RM";
+      prMessage = `⚡ NEW 1RM PR! ${oneRm}kg (Previous: ${existingPr.estimatedOneRm}kg)`;
+    } else if (volume > existingPr.maxVolumeKg) {
+      isNewPr = true;
+      prType = "VOLUME";
+      prMessage = `🔥 NEW SET VOLUME PR! ${volume}kg (Previous: ${existingPr.maxVolumeKg}kg)`;
+    }
+
+    if (isNewPr) {
+      await prisma.exercisePR.update({
+        where: { userId_exerciseId: { userId, exerciseId } },
+        data: {
+          maxWeightKg: Math.max(weightKg, existingPr.maxWeightKg),
+          maxReps: Math.max(reps, existingPr.maxReps),
+          estimatedOneRm: Math.max(oneRm, existingPr.estimatedOneRm),
+          maxVolumeKg: Math.max(volume, existingPr.maxVolumeKg),
+          achievedAt: new Date(),
+        },
+      });
+    }
+
+    return { isNewPr, prType, prMessage };
   }
 }

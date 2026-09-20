@@ -94,6 +94,12 @@ model User {
   workoutFeedbacks        WorkoutFeedback[]
   devices                 Device[]
   syncEvents              SyncEvent[]
+  fitnessPrograms         FitnessProgram[]
+  exercisePRs             ExercisePR[]
+  fitnessStreak           FitnessStreak?
+  weeklyReports           WeeklyFitnessReport[]
+  coachSessions           CoachSession[]
+  progressPhotos          BodyProgressPhoto[]
 
   @@index([phone])
   @@index([email])
@@ -1476,6 +1482,8 @@ model Device {
   @@index([userId, platform])
 }
 
+
+
 model SyncEvent {
   id           String   @id @default(cuid())
   userId       String
@@ -1491,4 +1499,144 @@ model SyncEvent {
 
   @@index([userId, serverTime])
   @@index([userId, entityType])
+}
+
+// ============ COACHIFY AI FITNESS PLATFORM MODELS ============
+
+model FitnessProgram {
+  id               String         @id @default(cuid())
+  userId           String
+  user             User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  title            String
+  description      String?
+  targetGoal       String // Fat Loss, Muscle Gain, Strength, Endurance
+  totalWeeks       Int            @default(12)
+  currentWeek      Int            @default(1)
+  daysPerWeek      Int            @default(4)
+  sessionDuration  Int            @default(45)
+  active           Boolean        @default(true)
+  createdAt        DateTime       @default(now())
+  updatedAt        DateTime       @updatedAt
+
+  phases ProgramPhase[]
+
+  @@index([userId, active])
+}
+
+model ProgramPhase {
+  id          String         @id @default(cuid())
+  programId   String
+  program     FitnessProgram @relation(fields: [programId], references: [id], onDelete: Cascade)
+  phaseNumber Int
+  title       String // "Phase 1: Foundation & Hypertrophy"
+  focus       String // Volume, Intensity, Deload
+  startWeek   Int
+  endWeek     Int
+
+  weeks ProgramWeek[]
+
+  @@index([programId, phaseNumber])
+}
+
+model ProgramWeek {
+  id          String       @id @default(cuid())
+  phaseId     String
+  phase       ProgramPhase @relation(fields: [phaseId], references: [id], onDelete: Cascade)
+  weekNumber  Int
+  title       String // "Week 1"
+  workoutsJson String // JSON array of workout structure
+
+  @@index([phaseId, weekNumber])
+}
+
+model ExercisePR {
+  id             String   @id @default(cuid())
+  userId         String
+  user           User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  exerciseId     String
+  exerciseName   String
+  maxWeightKg    Float    @default(0)
+  maxReps        Int      @default(0)
+  estimatedOneRm Float    @default(0)
+  maxVolumeKg    Float    @default(0)
+  achievedAt     DateTime @default(now())
+
+  @@unique([userId, exerciseId])
+  @@index([userId, exerciseId])
+}
+
+model FitnessStreak {
+  id             String   @id @default(cuid())
+  userId         String   @unique
+  user           User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  currentStreak  Int      @default(0)
+  longestStreak  Int      @default(0)
+  weeklyCompleted Int     @default(0)
+  weeklyGoal     Int      @default(4)
+  lastWorkoutAt  DateTime?
+  updatedAt      DateTime @updatedAt
+}
+
+model WeeklyFitnessReport {
+  id               String   @id @default(cuid())
+  userId           String
+  user             User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  weekStartDate    DateTime
+  weekEndDate      DateTime
+  workoutsPlanned  Int
+  workoutsCompleted Int
+  totalVolumeKg    Float
+  totalMinutes     Int
+  prsAchieved      Int
+  strengthChange   Float    @default(0) // Percentage change
+  nutritionAdherence Float  @default(0) // Percentage
+  aiSummary        String   // AI executive summary
+  improvements     String   // JSON array
+  focusAreas       String   // JSON array
+  generatedAt      DateTime @default(now())
+
+  @@index([userId, weekStartDate])
+}
+
+model CoachSession {
+  id        String         @id @default(cuid())
+  userId    String
+  user      User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  title     String?        @default("Fitness Coach Session")
+  active    Boolean        @default(true)
+  createdAt DateTime       @default(now())
+  updatedAt DateTime       @updatedAt
+
+  messages CoachMessage[]
+
+  @@index([userId, active])
+}
+
+model CoachMessage {
+  id           String       @id @default(cuid())
+  sessionId    String
+  session      CoachSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  role         String       // "user" | "model" | "tool"
+  content      String
+  toolCalls    String?      // JSON array of tool calls
+  toolResults  String?      // JSON array of tool results
+  createdAt    DateTime     @default(now())
+
+  @@index([sessionId, createdAt])
+}
+
+model BodyProgressPhoto {
+  id           String   @id @default(cuid())
+  userId       String
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  photoUrl     String
+  angle        String   @default("FRONT") // FRONT | SIDE | BACK
+  weightKg     Float?
+  waistCm      Float?
+  chestCm      Float?
+  armsCm       Float?
+  notes        String?
+  takenAt      DateTime @default(now())
+
+  @@index([userId, takenAt])
 }
