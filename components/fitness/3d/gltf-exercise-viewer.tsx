@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import React, { useRef, useMemo, useState, useEffect, Suspense } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
@@ -504,16 +504,15 @@ export function GLTFExerciseViewer({
       {/* Mode 1: 3D Live WebGL */}
       {viewMode === "3d" && (
         <Canvas camera={{ position: [2.8, 1.6, 3.4], fov: 40 }} shadows>
-          <fog attach="fog" args={["#020817", 8, 22]} />
-          <ambientLight intensity={0.6} />
-          <directionalLight position={[4, 8, 4]} intensity={2.0} castShadow shadow-mapSize={[1024, 1024]} />
+          <hemisphereLight intensity={0.5} groundColor="#050a18" color="#38bdf8" />
+          <ambientLight intensity={0.7} />
+          <directionalLight position={[4, 8, 4]} intensity={2.2} castShadow shadow-mapSize={[1024, 1024]} />
           <pointLight position={[-4, 4, -4]} color="#38bdf8" intensity={5.0} distance={18} />
           <pointLight position={[4, -1, 4]} color="#a855f7" intensity={3.5} distance={14} />
 
           <Suspense fallback={null}>
             <BoneRiggedMannequin exercise={exercise} isPlaying={isPlaying} />
             <GroundPlane />
-            <Environment preset="city" />
           </Suspense>
 
           <ContactShadows position={[0, -0.74, 0]} opacity={0.5} scale={10} blur={3.0} far={5} />
