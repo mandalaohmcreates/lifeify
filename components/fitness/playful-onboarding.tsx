@@ -764,7 +764,7 @@ export function PlayfulFitnessOnboarding({
               "Analyzing Your Goals",
               "Calculating Dietary Needs",
               "Creating a Schedule",
-              "Pricing Exercises",
+              "Selecting Exercises",
               "Finalizing Plan"
             ].map((label, idx) => {
               const isDone = idx < genStep;

@@ -38,7 +38,7 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className="min-h-screen antialiased bg-background text-ink">
+      <body className="min-h-screen antialiased bg-background text-ink" suppressHydrationWarning>
         <ThemeProvider>
           <ToastProvider>
             <PwaRegistrar />
