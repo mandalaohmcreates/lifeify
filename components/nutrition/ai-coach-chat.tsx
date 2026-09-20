@@ -125,10 +125,10 @@ export function AICoachChat({
       nutrition: [
         "Great question! For optimal nutrition, focus on whole foods with balanced macros. Aim for 0.8-1g protein per lb of bodyweight, complex carbs for energy, and healthy fats for hormones. ??",
         "To hit your calorie goals, try meal prepping on Sundays. Cook a large batch of protein (chicken, eggs, legumes) and pair with pre-cut veggies. This makes healthy choices effortless! ??",
-        "Your LifeScore will improve when you consistently hit hydration targets. Try drinking 500ml right when you wake up — it kickstarts your metabolism and hydrates your cells! ??",
+        "Your LifeScore will improve when you consistently hit hydration targets. Try drinking 500ml right when you wake up ï¿½ it kickstarts your metabolism and hydrates your cells! ??",
       ],
       fitness: [
-        "For muscle growth, focus on progressive overload — increase weight, reps, or sets each week. Track everything so you can see the trend! ??",
+        "For muscle growth, focus on progressive overload ï¿½ increase weight, reps, or sets each week. Track everything so you can see the trend! ??",
         "Recovery is just as important as training. Aim for 7-9 hours of sleep, adequate protein, and at least one full rest day per week. This is when muscles actually grow! ??",
         "Consistency beats intensity every time. A moderate workout 4x per week will outperform occasional extreme sessions. Build habits, not just motivation! ??",
       ],
@@ -174,7 +174,7 @@ export function AICoachChat({
         </div>
         <div className="flex-1 min-w-0">
           <p className="text-sm font-bold text-white">{coachType === "nutrition" ? "Nutrition Coach" : "Fitness Coach"} AI</p>
-          <p className="text-[10px] text-white/40">Powered by Gemini • Always streaming</p>
+          <p className="text-[10px] text-white/40">Powered by Gemini ï¿½ Always streaming</p>
         </div>
         <div className="flex items-center gap-1">
           {isLoading && (
@@ -249,7 +249,7 @@ export function AICoachChat({
             value={input}
             onChange={e => setInput(e.target.value)}
             onKeyDown={e => e.key === "Enter" && !e.shiftKey && sendMessage(input)}
-            placeholder={placeholder || (coachType === "nutrition" ? "Ask about nutrition…" : "Ask about fitness…")}
+            placeholder={placeholder || (coachType === "nutrition" ? "Ask about nutritionï¿½" : "Ask about fitnessï¿½")}
             className="flex-1 bg-transparent text-sm text-white placeholder:text-white/30 outline-none min-w-0"
             disabled={isLoading}
           />

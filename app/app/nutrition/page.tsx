@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useState } from "react";
 import { FoodLoggerModal, LoggedFoodItem } from "@/components/nutrition/food-logger-modal";
@@ -6,6 +6,7 @@ import { SmartMealSwapDialog, MealOption } from "@/components/nutrition/smart-me
 import { AICoachChat } from "@/components/nutrition/ai-coach-chat";
 import { AIFridgeChef } from "@/components/nutrition/ai-fridge-chef";
 import { KitchenRecipeGenerator } from "@/components/nutrition/kitchen-recipe-generator";
+import { RecipeHubCatalog } from "@/components/nutrition/recipe-hub-catalog";
 import { NutritionOnboardingModal, NutritionProfileData } from "@/components/nutrition/nutrition-onboarding";
 import { LifeScoreWellnessGauge } from "@/components/nutrition/lifescore-wellness-gauge";
 import { Plus, Utensils, Droplets, Flame, Sparkles, Settings, BookOpen, Activity, User, Heart } from "lucide-react";
@@ -77,7 +78,6 @@ export default function MasterNutritionPage() {
   const totalFatConsumed = Number(loggedItems.reduce((a, b) => a + b.fat, 0).toFixed(1));
 
   const caloriesRemaining = Math.max(0, calorieTarget - totalCaloriesConsumed);
-  const proteinRemaining = Math.max(0, Number((proteinTarget - totalProteinConsumed).toFixed(1)));
 
   const handleAddFoodArray = (newItems: LoggedFoodItem[]) => {
     setLoggedItems((prev) => [...prev, ...newItems]);
@@ -152,7 +152,7 @@ export default function MasterNutritionPage() {
         })}
       </div>
 
-      {/* ── 1. DIARY TAB (Matching Reference Video 1) ── */}
+      {/* ── 1. DIARY TAB ── */}
       {activeTab === "diary" && (
         <div className="space-y-5 animate-fadeIn">
           {/* Calorie Gauge Card */}
@@ -243,17 +243,17 @@ export default function MasterNutritionPage() {
         </div>
       )}
 
-      {/* ── 2. KITCHEN TAB (Matching Reference Video 2) ── */}
+      {/* ── 2. KITCHEN TAB (Kitchen Inspiration Engine - Pantry AI Generator) ── */}
       {activeTab === "kitchen" && (
         <KitchenRecipeGenerator onLogMeal={handleAddSingleFood} />
       )}
 
-      {/* ── 3. RECIPES TAB ── */}
+      {/* ── 3. RECIPES TAB (Curated Recipes & YouTube Video Tutorials Hub) ── */}
       {activeTab === "recipes" && (
-        <KitchenRecipeGenerator onLogMeal={handleAddSingleFood} />
+        <RecipeHubCatalog onLogMeal={handleAddSingleFood} />
       )}
 
-      {/* ── 4. LIFESCORE TAB (Matching Reference Video 1) ── */}
+      {/* ── 4. LIFESCORE TAB ── */}
       {activeTab === "lifescore" && (
         <LifeScoreWellnessGauge />
       )}
