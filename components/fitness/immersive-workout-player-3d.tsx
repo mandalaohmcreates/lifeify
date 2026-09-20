@@ -9,28 +9,31 @@ import { AdaptiveExerciseEngine, AdaptationTrigger, SubstitutionResult } from "@
 import { useRouter } from "next/navigation";
 
 export function ImmersiveWorkoutPlayer3D({
+  initialExerciseId,
   onClose,
 }: {
+  initialExerciseId?: string;
   onClose: () => void;
 }) {
   const router = useRouter();
 
   // Active workout exercises state
   const [workoutRoutine, setWorkoutRoutine] = useState<ExerciseGraphNode[]>([
-    EXERCISE_GRAPH["barbell-bench"] || EXERCISE_GRAPH["incline-bench"],
+    EXERCISE_GRAPH["incline-bench"] || EXERCISE_GRAPH["barbell-bench"],
     EXERCISE_GRAPH["dumbbell-bench"],
-    EXERCISE_GRAPH["barbell-row"],
-    EXERCISE_GRAPH["dumbbell-row"],
-    EXERCISE_GRAPH["lat-pulldown"],
-    EXERCISE_GRAPH["rear-delt-fly"],
     EXERCISE_GRAPH["tricep-extension"],
     EXERCISE_GRAPH["rope-extension"],
-    EXERCISE_GRAPH["bicep-curl"],
-    EXERCISE_GRAPH["crunches"],
     EXERCISE_GRAPH["side-bend"],
+    EXERCISE_GRAPH["barbell-row"],
+    EXERCISE_GRAPH["lat-pulldown"],
+    EXERCISE_GRAPH["bicep-curl"],
   ].filter(Boolean));
 
-  const [currentIndex, setCurrentIndex] = useState(0);
+  const [currentIndex, setCurrentIndex] = useState(() => {
+    if (!initialExerciseId) return 0;
+    const idx = workoutRoutine.findIndex(ex => ex.id === initialExerciseId || ex.id.includes(initialExerciseId));
+    return idx >= 0 ? idx : 0;
+  });
   const [isPlaying, setIsPlaying] = useState(true);
   const [isResting, setIsResting] = useState(false);
   const [restTimer, setRestTimer] = useState(60);

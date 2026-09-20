@@ -4,11 +4,11 @@ import React, { useState } from "react";
 import { createFitnessPlanAction } from "@/lib/actions/fitness";
 import { WorkoutDay } from "@/lib/rules/domains/fitness";
 import { PlayfulFitnessOnboarding, FitnessProfileData } from "@/components/fitness/playful-onboarding";
+import { ImmersiveWorkoutPlayer3D } from "@/components/fitness/immersive-workout-player-3d";
 import { EXERCISE_LIBRARY } from "@/lib/fitness/exercise-data";
-import { useRouter } from "next/navigation";
 import { 
   Dumbbell, Flame, Zap, CheckCircle2, ChevronRight, Clock, Target, Calendar, 
-  Trophy, User, Activity, Settings, MessageSquare, Layers, Plus, Award, Shield, Sparkles, Filter, RefreshCw
+  Trophy, User, Activity, Settings, MessageSquare, Layers, Plus, Award, Shield, Sparkles, Filter
 } from "lucide-react";
 
 export function FitnessClient({
@@ -23,11 +23,14 @@ export function FitnessClient({
     generatedSchedule: WorkoutDay[];
   } | null;
 }) {
-  const router = useRouter();
   const [showOnboarding, setShowOnboarding] = useState(!plan);
   const [activeTab, setActiveTab] = useState<"workout" | "challenges" | "bodyscan" | "planning" | "profile">("workout");
   const [selectedDayIndex, setSelectedDayIndex] = useState(0);
   const [userProfile, setUserProfile] = useState<FitnessProfileData | null>(null);
+  
+  // Integrated Workout Player state
+  const [showWorkoutPlayer, setShowWorkoutPlayer] = useState(false);
+  const [activeExerciseId, setActiveExerciseId] = useState<string | undefined>(undefined);
 
   // Dynamic Daily Workout Schedules
   const dailySchedules = [
@@ -92,8 +95,8 @@ export function FitnessClient({
   };
 
   const handleStartWorkout = (exerciseId?: string) => {
-    const target = exerciseId || currentSchedule.exercises[0]?.id || "barbell-bench";
-    router.push(`/fitness-player?exerciseId=${encodeURIComponent(target)}`);
+    setActiveExerciseId(exerciseId || currentSchedule.exercises[0]?.id);
+    setShowWorkoutPlayer(true);
   };
 
   if (showOnboarding) {
@@ -109,6 +112,17 @@ export function FitnessClient({
 
   return (
     <div className="space-y-6 max-w-md mx-auto pb-32 text-white bg-[#0a0d14] min-h-screen relative font-sans">
+      
+      {/* Integrated Workout Player Modal */}
+      {showWorkoutPlayer && (
+        <div className="fixed inset-0 z-50 bg-[#020817] animate-fadeIn">
+          <ImmersiveWorkoutPlayer3D
+            initialExerciseId={activeExerciseId}
+            onClose={() => setShowWorkoutPlayer(false)}
+          />
+        </div>
+      )}
+
       {/* ── Top Header ── */}
       <div className="flex items-center justify-between px-4 pt-4 pb-2 border-b border-white/10">
         <div className="flex items-center gap-3">
